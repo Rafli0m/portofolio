@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Details - Rafli Maulana</title>
+  <meta name="description" content="Detail project Rafli Maulana di bidang Laravel, Python, machine learning, dan web development."/>
+  <meta name="robots" content="index,follow"/>
+  <meta name="theme-color" content="#00E5FF"/>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="detail-page">
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html#home" class="nav-logo">RAFLI<span>.M</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#home" class="nav-link">Home</a></li>
+      <li><a href="index.html#projects" class="nav-link active">Projects</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      <li class="nav-hire-item"><a href="index.html#contact" class="btn-hire" id="hire-btn">HIRE ME</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+    <section class="section detail-header">
+      <div class="section-label">PROJECT DETAILS</div>
+      <h1 class="section-title">SELECTED <span class="title-accent">WORK</span></h1>
+      <p class="detail-lead">Ringkasan teknis project pilihan yang menonjolkan Laravel, Python, database, analisis data, dan machine learning.</p>
+    </section>
+
+    <section class="section project-detail-list" aria-label="Project detail list">
+      <article class="project-detail-card" id="smartgrove">
+        <picture>
+          <source srcset="assets/project-smartgrove.webp" type="image/webp"/>
+          <img src="assets/project-smartgrove.png" alt="SmartGrove Village Information System" width="1024" height="1024" loading="lazy" decoding="async"/>
+        </picture>
+        <div>
+          <div class="project-tags"><span>PHP</span><span>Laravel Ready</span><span>MySQL</span><span>Admin Panel</span></div>
+          <h2>SmartGrove Village Information System</h2>
+          <p>Sistem informasi desa untuk mengelola data warga, administrasi surat, pengumuman, kegiatan desa, dan kebutuhan operasional digital.</p>
+          <p>Stack yang cocok untuk pengembangan lanjut: Laravel untuk backend, MySQL untuk penyimpanan data, dan Python untuk analitik laporan warga atau prediksi kebutuhan layanan.</p>
+          <a href="index.html#contact" class="btn-project">Discuss Project <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+      </article>
+
+      <article class="project-detail-card" id="hospital">
+        <picture>
+          <source srcset="assets/project-hospital.webp" type="image/webp"/>
+          <img src="assets/project-hospital.png" alt="Hospital Information System" width="1024" height="1024" loading="lazy" decoding="async"/>
+        </picture>
+        <div>
+          <div class="project-tags"><span>Python</span><span>Flask</span><span>MySQL</span><span>Bootstrap</span></div>
+          <h2>Hospital Information System</h2>
+          <p>Aplikasi manajemen rumah sakit untuk data pasien, dokter, jadwal, rekam medis, dan administrasi layanan.</p>
+          <p>Pengembangan berikutnya bisa memakai Laravel untuk dashboard operasional dan Python untuk modul analisis antrean, laporan pasien, atau prediksi beban layanan.</p>
+          <a href="index.html#contact" class="btn-project">Discuss Project <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+      </article>
+
+      <article class="project-detail-card" id="arima">
+        <picture>
+          <source srcset="assets/project-arima.webp" type="image/webp"/>
+          <img src="assets/project-arima.png" alt="Stock Demand Forecasting with ARIMA" width="1024" height="1024" loading="lazy" decoding="async"/>
+        </picture>
+        <div>
+          <div class="project-tags"><span>Python</span><span>Pandas</span><span>Statsmodels</span><span>Forecasting</span></div>
+          <h2>Stock Demand Forecasting with ARIMA</h2>
+          <p>Model time-series untuk memprediksi permintaan stok dan membantu pengambilan keputusan bisnis berbasis data historis.</p>
+          <p>Laravel dapat dipakai sebagai dashboard input dan monitoring, sedangkan Python menjalankan pipeline preprocessing, training, evaluasi, dan forecasting.</p>
+          <a href="index.html#contact" class="btn-project">Discuss Project <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+      </article>
+
+      <article class="project-detail-card" id="ml-analysis">
+        <picture>
+          <source srcset="assets/project-ml.webp" type="image/webp"/>
+          <img src="assets/project-ml.png" alt="Machine Learning Data Analysis" width="1024" height="1024" loading="lazy" decoding="async"/>
+        </picture>
+        <div>
+          <div class="project-tags"><span>Python</span><span>Scikit-Learn</span><span>Seaborn</span><span>Jupyter</span></div>
+          <h2>Machine Learning Data Analysis</h2>
+          <p>Eksplorasi data menggunakan klasifikasi, regresi, clustering, feature engineering, dan visualisasi untuk menemukan insight.</p>
+          <p>Project ini cocok dikembangkan menjadi demo portfolio dengan Laravel sebagai UI publik dan Python sebagai service analitik.</p>
+          <a href="index.html#contact" class="btn-project">Discuss Project <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">RAFLI<span>.M</span></div>
+      <div class="footer-copy">&copy; 2026 RAFLI MAULANA &middot; ENGINEERED FOR PRECISION</div>
+      <ul class="footer-links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

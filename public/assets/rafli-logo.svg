@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58" role="img" aria-labelledby="title desc">
+  <title id="title">Rafli Maulana Logo</title>
+  <desc id="desc">Rafli Maulana RM monogram</desc>
+  <defs>
+    <linearGradient id="cyanGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00E5FF"/>
+      <stop offset="1" stop-color="#7CF7FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="56" height="56" rx="12" fill="#04090A" stroke="rgba(0,229,255,.55)" stroke-width="2"/>
+  <path d="M13 42V16h17c6.5 0 10.5 3.5 10.5 9 0 3.6-1.9 6.4-5.1 7.8L43 42H31.7l-6.4-8h-3.8v8H13Zm8.5-15.1h8c2.2 0 3.5-1 3.5-2.9 0-1.8-1.3-2.8-3.5-2.8h-8v5.7Z" fill="url(#cyanGlow)" filter="url(#softGlow)"/>
+  <path d="M42 42V16h4.8l5.2 7.5V42h-7V28.8L42 24.7V42Z" fill="#DCE4E5"/>
+</svg>
