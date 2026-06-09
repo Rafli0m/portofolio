@@ -29,7 +29,13 @@ PYTHON_BINARY=python
 ## Run
 
 ```bash
-php artisan serve
+php artisan serve --no-reload
+```
+
+Or run Laravel + Vite together:
+
+```bash
+composer run dev
 ```
 
 Then open `http://127.0.0.1:8000`.

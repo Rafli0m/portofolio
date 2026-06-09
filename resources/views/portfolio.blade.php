@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <meta name="csrf-token" content="{{ csrf_token() }}"/>
-  <title>Rafli Maulana - Data Scientist & Web Developer</title>
-  <meta name="description" content="Portfolio Rafli Maulana, mahasiswa Informatika yang berfokus pada data science, machine learning, Laravel, Python, dan web development."/>
+  <title>Rafli Maulana - Data Scientist</title>
+  <meta name="description" content="Portfolio Rafli Maulana, mahasiswa Informatika yang berfokus pada data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
   <meta name="robots" content="index,follow"/>
   <meta name="theme-color" content="#00E5FF"/>
   <link rel="canonical" href="https://raflimaulana.dev/"/>
-  <meta property="og:title" content="Rafli Maulana - Data Scientist & Web Developer"/>
-  <meta property="og:description" content="Portfolio Rafli Maulana: project data science, machine learning, Laravel, Python, dan web development."/>
+  <meta property="og:title" content="Rafli Maulana - Data Scientist"/>
+  <meta property="og:description" content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
   <meta property="og:type" content="website"/>
   <meta property="og:url" content="https://raflimaulana.dev/"/>
   <meta property="og:image" content="https://raflimaulana.dev/assets/profile.png"/>
   <meta property="og:locale" content="id_ID"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Rafli Maulana - Data Scientist & Web Developer"/>
-  <meta name="twitter:description" content="Portfolio Rafli Maulana: project data science, machine learning, Laravel, Python, dan web development."/>
+  <meta name="twitter:title" content="Rafli Maulana - Data Scientist"/>
+  <meta name="twitter:description" content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
   <meta name="twitter:image" content="https://raflimaulana.dev/assets/profile.png"/>
   <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -25,6 +25,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
   <link rel="stylesheet" href="{{ asset('style.css') }}"/>
+  <style>
+    .skills-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:60px;}
+    .skill-category{padding:0 20px;}
+    .skill-category h3{font-family:var(--font-head);font-size:22px;color:var(--cyan);margin-bottom:24px;text-transform:uppercase;letter-spacing:0.05em;}
+    .skill-list{display:flex;flex-wrap:wrap;gap:12px;}
+    .skill-list span{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;padding:10px 20px;border:1px solid rgba(59,73,76,0.5);color:var(--text);background:rgba(8,15,17,0.6);transition:all 0.3s;}
+    .skill-list span i{font-size:16px;color:var(--cyan);font-style:normal;}
+    .skill-list span:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.05);transform:translateY(-2px);}
+    @media(max-width:1024px){.skills-wrapper{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
   <!-- Cursor -->
@@ -89,12 +99,12 @@
           Hi, I'm<br/>
           <span class="name-highlight">Rafli Maulana</span>
         </h1>
-        <p class="hero-subtitle">I build intelligent systems, analyze data, and craft digital solutions. Mahasiswa Informatika dengan fokus mendalam pada Web Development & Machine Learning.</p>
+        <p class="hero-subtitle">I build intelligent systems, analyze data, and craft data-driven solutions. Mahasiswa Informatika dengan fokus mendalam pada Data Science, Machine Learning & Sistem Cerdas.</p>
         <div class="hero-tags">
           <span class="tag">Python</span>
-          <span class="tag">ML</span>
+          <span class="tag">Machine Learning</span>
           <span class="tag">Data Analysis</span>
-          <span class="tag">Flask</span>
+          <span class="tag">Expert System</span>
         </div>
         <div class="hero-cta">
           <a href="#projects" class="btn-primary">
@@ -147,7 +157,7 @@
       <div class="section-label">01 / ABOUT</div>
       <h2 class="about-title">ABOUT ME</h2>
       <p class="about-text">
-        Saya adalah mahasiswa <span class="highlight">Informatika</span> yang berfokus pada pengembangan sistem cerdas, analisis data, machine learning, dan web development. Dengan semangat untuk terus belajar dan berinovasi, saya membangun solusi digital yang <span class="highlight">berdampak nyata</span>.
+        Saya adalah mahasiswa <span class="highlight">Informatika</span> yang berfokus pada pengembangan sistem cerdas, analisis data, dan machine learning. Dengan semangat untuk terus belajar dan berinovasi, saya membangun solusi berbasis data yang <span class="highlight">berdampak nyata</span>.
       </p>
       <div class="about-cards">
         <div class="about-card">
@@ -155,11 +165,7 @@
           <h3>Machine Learning</h3>
           <p>Membangun model prediktif dan analitik menggunakan algoritma ML modern</p>
         </div>
-        <div class="about-card">
-          <span class="material-symbols-outlined about-card-icon">code</span>
-          <h3>Web Development</h3>
-          <p>Merancang dan mengembangkan aplikasi web full-stack yang modern dan responsif</p>
-        </div>
+
         <div class="about-card">
           <span class="material-symbols-outlined about-card-icon">analytics</span>
           <h3>Data Analysis</h3>
@@ -172,67 +178,51 @@
     <section class="skills section" id="skills">
       <div class="section-label">02 / SKILLS</div>
       <h2 class="section-title">SKILLS <span class="title-accent">&</span> TOOLS</h2>
-      <div class="skills-grid">
-        <div class="skill-card" style="--delay:0ms">
-          <img src="{{ asset('assets/skills/python.svg') }}" alt="Python" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>Python</span>
+      <div class="skills-wrapper">
+        <div class="skill-category">
+          <h3>Hard Skills</h3>
+          <div class="skill-list">
+            <span><i class="material-symbols-outlined">bar_chart</i>Data Analysis</span>
+            <span><i class="material-symbols-outlined">pie_chart</i>Data Visualization</span>
+            <span><i class="material-symbols-outlined">query_stats</i>Statistical Analysis</span>
+            <span><i class="material-symbols-outlined">psychology</i>Machine Learning Fundamentals</span>
+            <span><i class="material-symbols-outlined">bubble_chart</i>K-Means Clustering</span>
+            <span><i class="material-symbols-outlined">account_tree</i>Decision Support System (PROMETHEE)</span>
+            <span><i class="material-symbols-outlined">device_hub</i>Fuzzy Logic & Expert System</span>
+            <span><i class="material-symbols-outlined">data_object</i>Python</span>
+            <span><i class="material-symbols-outlined">database</i>SQL</span>
+            <span><i class="material-symbols-outlined">table_view</i>Microsoft Excel</span>
+            <span><i class="material-symbols-outlined">source</i>Git & GitHub</span>
+            <span><i class="material-symbols-outlined">developer_mode</i>Software Development Fundamentals</span>
+          </div>
         </div>
-        <div class="skill-card" style="--delay:50ms">
-          <img src="{{ asset('assets/skills/laravel.svg') }}" alt="Laravel" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>Laravel</span>
-        </div>
-        <div class="skill-card" style="--delay:100ms">
-          <img src="{{ asset('assets/skills/tensorflow.svg') }}" alt="TensorFlow" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>Machine Learning</span>
-        </div>
-        <div class="skill-card" style="--delay:150ms">
-          <img src="{{ asset('assets/skills/sklearn.svg') }}" alt="Scikit-Learn" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>Data Analysis</span>
-        </div>
-        <div class="skill-card" style="--delay:200ms">
-          <img src="{{ asset('assets/skills/pandas.svg') }}" alt="Pandas" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>Pandas</span>
-        </div>
-        <div class="skill-card" style="--delay:250ms">
-          <img src="{{ asset('assets/skills/postgresql.svg') }}" alt="PostgreSQL" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>SQL</span>
-        </div>
-        <div class="skill-card" style="--delay:300ms">
-          <img src="{{ asset('assets/skills/php.svg') }}" alt="PHP" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>PHP</span>
-        </div>
-        <div class="skill-card" style="--delay:350ms">
-          <img src="{{ asset('assets/skills/flask.svg') }}" alt="Flask" class="skill-logo skill-logo--invert" loading="lazy" decoding="async"/>
-          <span>Flask</span>
-        </div>
-        <div class="skill-card" style="--delay:400ms">
-          <img src="{{ asset('assets/skills/html5.svg') }}" alt="HTML5" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>HTML</span>
-        </div>
-        <div class="skill-card" style="--delay:450ms">
-          <img src="{{ asset('assets/skills/css3.svg') }}" alt="CSS3" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>CSS</span>
-        </div>
-        <div class="skill-card" style="--delay:500ms">
-          <img src="{{ asset('assets/skills/javascript.svg') }}" alt="JavaScript" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>JavaScript</span>
-        </div>
-        <div class="skill-card" style="--delay:550ms">
-          <img src="{{ asset('assets/skills/mysql.svg') }}" alt="MySQL" class="skill-logo" loading="lazy" decoding="async"/>
-          <span>MySQL</span>
+        <div class="skill-category">
+          <h3>Soft Skills</h3>
+          <div class="skill-list">
+            <span><i class="material-symbols-outlined">insights</i>Analytical Thinking</span>
+            <span><i class="material-symbols-outlined">extension</i>Problem Solving</span>
+            <span><i class="material-symbols-outlined">task_alt</i>Personal Productivity</span>
+            <span><i class="material-symbols-outlined">schedule</i>Time Management</span>
+            <span><i class="material-symbols-outlined">self_improvement</i>Stress Management & Adaptability</span>
+            <span><i class="material-symbols-outlined">trending_up</i>Growth Mindset</span>
+            <span><i class="material-symbols-outlined">forum</i>Communication Skills</span>
+            <span><i class="material-symbols-outlined">group</i>Collaboration & Teamwork</span>
+            <span><i class="material-symbols-outlined">fact_check</i>Attention to Detail</span>
+            <span><i class="material-symbols-outlined">school</i>Continuous Learning</span>
+          </div>
         </div>
       </div>
       <!-- Marquee -->
       <div class="marquee-wrap">
         <div class="marquee-track">
-          <span>Python</span><span>•</span><span>Machine Learning</span><span>•</span>
-          <span>Flask</span><span>•</span><span>SQL</span><span>•</span>
-          <span>JavaScript</span><span>•</span><span>Data Analysis</span><span>•</span>
-          <span>Scikit-Learn</span><span>•</span><span>Pandas</span><span>•</span>
-          <span>Python</span><span>•</span><span>Machine Learning</span><span>•</span>
-          <span>Flask</span><span>•</span><span>SQL</span><span>•</span>
-          <span>JavaScript</span><span>•</span><span>Data Analysis</span><span>•</span>
-          <span>Scikit-Learn</span><span>•</span><span>Pandas</span><span>•</span>
+          <span>Data Analysis</span><span>•</span><span>K-Means Clustering</span><span>•</span>
+          <span>Python</span><span>•</span><span>Fuzzy Logic</span><span>•</span>
+          <span>Analytical Thinking</span><span>•</span><span>Problem Solving</span><span>•</span>
+          <span>Machine Learning</span><span>•</span><span>SQL</span><span>•</span>
+          <span>Data Analysis</span><span>•</span><span>K-Means Clustering</span><span>•</span>
+          <span>Python</span><span>•</span><span>Fuzzy Logic</span><span>•</span>
+          <span>Analytical Thinking</span><span>•</span><span>Problem Solving</span><span>•</span>
+          <span>Machine Learning</span><span>•</span><span>SQL</span><span>•</span>
         </div>
       </div>
     </section>
@@ -243,22 +233,21 @@
       <h2 class="section-title">SELECTED <span class="title-accent">PROJECTS</span></h2>
       <div class="projects-grid">
 
-        <div class="project-card" id="project-smartgrove" style="--delay:0ms">
+        <div class="project-card" id="project-promethee" style="--delay:0ms">
           <div class="project-number">01</div>
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <source srcset="{{ asset('assets/project-smartgrove.webp') }}" type="image/webp"/>
-                <img src="{{ asset('assets/project-smartgrove.png') }}" alt="SmartGrove Village Information System" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Project Promethee" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div class="project-tags">
-              <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+              <span>Python</span><span>PROMETHEE</span><span>DSS</span>
             </div>
-            <h3 class="project-title">SmartGrove Village Information System</h3>
-            <p class="project-desc">Sistem informasi desa berbasis web untuk mengelola administrasi, data warga, dan kegiatan desa secara digital dan efisien.</p>
+            <h3 class="project-title">Decision Support System (PROMETHEE)</h3>
+            <p class="project-desc">Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan analisis multikriteria berbasis Python.</p>
             <div class="project-footer">
-              <a href="{{ route('projects') }}#smartgrove" class="btn-project">
+              <a href="{{ route('projects') }}#promethee" class="btn-project">
                 <span>View Detail</span>
                 <span class="material-symbols-outlined">open_in_new</span>
               </a>
@@ -267,22 +256,21 @@
           <div class="project-glow"></div>
         </div>
 
-        <div class="project-card" id="project-hospital" style="--delay:100ms">
+        <div class="project-card" id="project-fuzzy" style="--delay:100ms">
           <div class="project-number">02</div>
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <source srcset="{{ asset('assets/project-hospital.webp') }}" type="image/webp"/>
-                <img src="{{ asset('assets/project-hospital.png') }}" alt="Hospital Information System" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Fuzzy Stress Level" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div class="project-tags">
-              <span>Python</span><span>Flask</span><span>MySQL</span><span>Bootstrap</span>
+              <span>Python</span><span>Fuzzy Logic</span><span>Expert System</span>
             </div>
-            <h3 class="project-title">Hospital Information System</h3>
-            <p class="project-desc">Sistem manajemen rumah sakit berbasis Python & Flask untuk mengelola data pasien, dokter, jadwal, dan rekam medis.</p>
+            <h3 class="project-title">Fuzzy Stress Level Detection</h3>
+            <p class="project-desc">Sistem pakar berbasis logika Fuzzy untuk menganalisis tingkat stres mahasiswa berdasarkan metrik psikologis.</p>
             <div class="project-footer">
-              <a href="{{ route('projects') }}#hospital" class="btn-project">
+              <a href="{{ route('projects') }}#fuzzy" class="btn-project">
                 <span>View Detail</span>
                 <span class="material-symbols-outlined">open_in_new</span>
               </a>
@@ -291,22 +279,21 @@
           <div class="project-glow"></div>
         </div>
 
-        <div class="project-card" id="project-arima" style="--delay:200ms">
+        <div class="project-card" id="project-tht" style="--delay:200ms">
           <div class="project-number">03</div>
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <source srcset="{{ asset('assets/project-arima.webp') }}" type="image/webp"/>
-                <img src="{{ asset('assets/project-arima.png') }}" alt="Stock Demand Forecasting with ARIMA" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="THT Expert System" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div class="project-tags">
-              <span>Python</span><span>Pandas</span><span>Statsmodels</span><span>Matplotlib</span>
+              <span>Python</span><span>Certainty Factor</span><span>Flask</span>
             </div>
-            <h3 class="project-title">Stock Demand Forecasting with ARIMA</h3>
-            <p class="project-desc">Model prediksi permintaan stok menggunakan algoritma ARIMA untuk analisis time-series dan peramalan bisnis.</p>
+            <h3 class="project-title">THT Expert System</h3>
+            <p class="project-desc">Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk menangani ketidakpastian.</p>
             <div class="project-footer">
-              <a href="{{ route('projects') }}#arima" class="btn-project">
+              <a href="{{ route('projects') }}#tht" class="btn-project">
                 <span>View Detail</span>
                 <span class="material-symbols-outlined">open_in_new</span>
               </a>
@@ -315,22 +302,67 @@
           <div class="project-glow"></div>
         </div>
 
-        <div class="project-card" id="project-ml" style="--delay:300ms">
+        <div class="project-card" id="project-lifestyle" style="--delay:300ms">
           <div class="project-number">04</div>
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <source srcset="{{ asset('assets/project-ml.webp') }}" type="image/webp"/>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Machine Learning Data Analysis" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Student Lifestyle Dashboard" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
               </picture>
             </div>
             <div class="project-tags">
-              <span>Python</span><span>Scikit-Learn</span><span>Seaborn</span><span>Jupyter</span>
+              <span>Data Analysis</span><span>Dashboard</span><span>Visualization</span>
             </div>
-            <h3 class="project-title">Machine Learning Data Analysis</h3>
-            <p class="project-desc">Analisis data komprehensif menggunakan teknik ML: klasifikasi, regresi, clustering, dan visualisasi mendalam dengan Seaborn.</p>
+            <h3 class="project-title">Student Lifestyle Dashboard</h3>
+            <p class="project-desc">Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan pola hidup dan kebiasaan belajar.</p>
             <div class="project-footer">
-              <a href="{{ route('projects') }}#ml-analysis" class="btn-project">
+              <a href="{{ route('projects') }}#lifestyle" class="btn-project">
+                <span>View Detail</span>
+                <span class="material-symbols-outlined">open_in_new</span>
+              </a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" id="project-mindmeter" style="--delay:400ms">
+          <div class="project-number">05</div>
+          <div class="project-body">
+            <div class="project-img-wrap">
+              <picture>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Mindmeter" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <div class="project-tags">
+              <span>Data Science</span><span>Python</span><span>ML</span>
+            </div>
+            <h3 class="project-title">Mindmeter</h3>
+            <p class="project-desc">Platform untuk mengevaluasi parameter kesejahteraan mental menggunakan analisis data dan machine learning.</p>
+            <div class="project-footer">
+              <a href="{{ route('projects') }}#mindmeter" class="btn-project">
+                <span>View Detail</span>
+                <span class="material-symbols-outlined">open_in_new</span>
+              </a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" id="project-clustering" style="--delay:500ms">
+          <div class="project-number">06</div>
+          <div class="project-body">
+            <div class="project-img-wrap">
+              <picture>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Student Interest Clustering" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+              </picture>
+            </div>
+            <div class="project-tags">
+              <span>Python</span><span>K-Means</span><span>Clustering</span>
+            </div>
+            <h3 class="project-title">Student Interest Clustering</h3>
+            <p class="project-desc">Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data survei guna memahami pola peminatan.</p>
+            <div class="project-footer">
+              <a href="{{ route('projects') }}#clustering" class="btn-project">
                 <span>View Detail</span>
                 <span class="material-symbols-outlined">open_in_new</span>
               </a>

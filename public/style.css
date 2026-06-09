@@ -113,7 +113,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);overflo
 .about-title{font-family:var(--font-head);font-size:clamp(48px,8vw,100px);font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-bottom:32px;opacity:.95}
 .about-text{font-size:16px;line-height:1.8;color:var(--muted);max-width:700px;margin-bottom:60px}
 .highlight{color:var(--cyan);font-weight:500}
-.about-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;width:100%;z-index:1}
+.about-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:640px;width:100%;z-index:1}
 .about-card{padding:32px 24px;border:1px solid rgba(59,73,76,.4);background:rgba(8,15,17,.6);backdrop-filter:blur(8px);text-align:left;transition:border-color .3s,transform .3s}
 .about-card:hover{border-color:rgba(0,229,255,.5);transform:translateY(-4px)}
 .about-card-icon{color:var(--cyan);font-size:32px;margin-bottom:16px;display:block}
