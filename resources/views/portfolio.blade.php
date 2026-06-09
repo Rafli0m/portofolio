@@ -1,41 +1,99 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="csrf-token" content="{{ csrf_token() }}"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
   <title>Rafli Maulana - Data Scientist</title>
-  <meta name="description" content="Portfolio Rafli Maulana, mahasiswa Informatika yang berfokus pada data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
-  <meta name="robots" content="index,follow"/>
-  <meta name="theme-color" content="#00E5FF"/>
-  <link rel="canonical" href="https://raflimaulana.dev/"/>
-  <meta property="og:title" content="Rafli Maulana - Data Scientist"/>
-  <meta property="og:description" content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://raflimaulana.dev/"/>
-  <meta property="og:image" content="https://raflimaulana.dev/assets/profile.png"/>
-  <meta property="og:locale" content="id_ID"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Rafli Maulana - Data Scientist"/>
-  <meta name="twitter:description" content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python."/>
-  <meta name="twitter:image" content="https://raflimaulana.dev/assets/profile.png"/>
-  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
-  <link rel="stylesheet" href="{{ asset('style.css') }}"/>
+  <meta name="description"
+    content="Portfolio Rafli Maulana, mahasiswa Informatika yang berfokus pada data science, machine learning, sistem pakar, dan analitik data dengan Python." />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#00E5FF" />
+  <link rel="canonical" href="https://raflimaulana.dev/" />
+  <meta property="og:title" content="Rafli Maulana - Data Scientist" />
+  <meta property="og:description"
+    content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raflimaulana.dev/" />
+  <meta property="og:image" content="https://raflimaulana.dev/assets/profile.png" />
+  <meta property="og:locale" content="id_ID" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rafli Maulana - Data Scientist" />
+  <meta name="twitter:description"
+    content="Portfolio Rafli Maulana: project data science, machine learning, sistem pakar, dan analitik data dengan Python." />
+  <meta name="twitter:image" content="https://raflimaulana.dev/assets/profile.png" />
+  <link rel="icon" href="{{ asset('assets/favicon.svg') }}" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ asset('style.css') }}" />
   <style>
-    .skills-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:60px;}
-    .skill-category{padding:0 20px;}
-    .skill-category h3{font-family:var(--font-head);font-size:22px;color:var(--cyan);margin-bottom:24px;text-transform:uppercase;letter-spacing:0.05em;}
-    .skill-list{display:flex;flex-wrap:wrap;gap:12px;}
-    .skill-list span{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.08em;padding:10px 20px;border:1px solid rgba(59,73,76,0.5);color:var(--text);background:rgba(8,15,17,0.6);transition:all 0.3s;}
-    .skill-list span i{font-size:16px;color:var(--cyan);font-style:normal;}
-    .skill-list span:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,0.05);transform:translateY(-2px);}
-    @media(max-width:1024px){.skills-wrapper{grid-template-columns:1fr;}}
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .skill-category {
+      padding: 0 20px;
+    }
+
+    .skill-category h3 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      color: var(--cyan);
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 10px 20px;
+      border: 1px solid rgba(59, 73, 76, 0.5);
+      color: var(--text);
+      background: rgba(8, 15, 17, 0.6);
+      transition: all 0.3s;
+    }
+
+    .skill-list span i {
+      font-size: 16px;
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .skill-list span:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    @media(max-width:1024px) {
+      .skills-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
+
 <body>
   <!-- Cursor -->
   <div class="cursor" id="cursor"></div>
@@ -53,7 +111,8 @@
   <!-- NAV -->
   <nav class="navbar" id="navbar">
     <a href="#home" class="nav-logo" aria-label="Rafli Maulana home">
-      <img src="{{ asset('assets/rafli-logo.svg') }}" alt="Rafli Maulana" class="brand-logo brand-logo--nav" width="58" height="58"/>
+      <img src="{{ asset('assets/rafli-logo.svg') }}" alt="Rafli Maulana" class="brand-logo brand-logo--nav" width="58"
+        height="58" />
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
@@ -64,7 +123,8 @@
       <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
       <li class="nav-hire-item"><a href="#contact" class="btn-hire" id="hire-btn">HIRE ME</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-controls="nav-links"
+      aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -80,8 +140,9 @@
         <div class="hero-image-border">
           <div class="scan-line"></div>
           <picture>
-            <source srcset="{{ asset('assets/profile.webp') }}" type="image/webp"/>
-            <img src="{{ asset('assets/profile.png') }}" alt="Rafli Maulana" class="hero-img" id="hero-img" width="1024" height="1024" decoding="async" fetchpriority="high"/>
+            <source srcset="{{ asset('assets/profile.webp') }}" type="image/webp" />
+            <img src="{{ asset('assets/profile.png') }}" alt="Rafli Maulana" class="hero-img" id="hero-img" width="1024"
+              height="1024" decoding="async" fetchpriority="high" />
           </picture>
           <div class="img-corner tl"></div>
           <div class="img-corner tr"></div>
@@ -96,10 +157,11 @@
           <span>Available for Work · 2026</span>
         </div>
         <h1 class="hero-title">
-          Hi, I'm<br/>
+          Hi, I'm<br />
           <span class="name-highlight">Rafli Maulana</span>
         </h1>
-        <p class="hero-subtitle">I build intelligent systems, analyze data, and craft data-driven solutions. Mahasiswa Informatika dengan fokus mendalam pada Data Science, Machine Learning & Sistem Cerdas.</p>
+        <p class="hero-subtitle">I build intelligent systems, analyze data, and craft data-driven solutions. Mahasiswa
+          Informatika dengan fokus mendalam pada Data Science, Machine Learning & Sistem Cerdas.</p>
         <div class="hero-tags">
           <span class="tag">Python</span>
           <span class="tag">Machine Learning</span>
@@ -111,7 +173,8 @@
             <span>View Projects</span>
             <span class="material-symbols-outlined">arrow_forward</span>
           </a>
-          <a href="{{ asset('assets/documents/CV_Rafli_Maulana.pdf') }}" class="btn-secondary" id="cv-btn" download="CV_Rafli_Maulana.pdf">
+          <a href="{{ asset('assets/documents/CV_Rafli_Maulana.pdf') }}" class="btn-secondary" id="cv-btn"
+            download="CV_Rafli_Maulana.pdf">
             <span class="material-symbols-outlined">download</span>
             <span>Download CV</span>
           </a>
@@ -157,7 +220,9 @@
       <div class="section-label">01 / ABOUT</div>
       <h2 class="about-title">ABOUT ME</h2>
       <p class="about-text">
-        Saya adalah mahasiswa <span class="highlight">Informatika</span> yang berfokus pada pengembangan sistem cerdas, analisis data, dan machine learning. Dengan semangat untuk terus belajar dan berinovasi, saya membangun solusi berbasis data yang <span class="highlight">berdampak nyata</span>.
+        Saya adalah mahasiswa <span class="highlight">Informatika</span> yang berfokus pada pengembangan sistem cerdas,
+        analisis data, dan machine learning. Dengan semangat untuk terus belajar dan berinovasi, saya membangun solusi
+        berbasis data yang <span class="highlight">berdampak nyata</span>.
       </p>
       <div class="about-cards">
         <div class="about-card">
@@ -238,14 +303,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Project Promethee" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/promethee.png') }}" alt="Project Promethee" class="project-img" width="1024"
+                  height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Python</span><span>PROMETHEE</span><span>DSS</span>
             </div>
             <h3 class="project-title">Decision Support System (PROMETHEE)</h3>
-            <p class="project-desc">Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan analisis multikriteria berbasis Python.</p>
+            <p class="project-desc">Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan
+              analisis multikriteria berbasis Python.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#promethee" class="btn-project">
                 <span>View Detail</span>
@@ -261,14 +328,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Fuzzy Stress Level" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-fuzzy.png') }}" alt="Fuzzy Stress Level" class="project-img"
+                  width="1024" height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Python</span><span>Fuzzy Logic</span><span>Expert System</span>
             </div>
             <h3 class="project-title">Fuzzy Stress Level Detection</h3>
-            <p class="project-desc">Sistem pakar berbasis logika Fuzzy untuk menganalisis tingkat stres mahasiswa berdasarkan metrik psikologis.</p>
+            <p class="project-desc">Sistem pakar berbasis logika Fuzzy untuk menganalisis tingkat stres mahasiswa
+              berdasarkan metrik psikologis.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#fuzzy" class="btn-project">
                 <span>View Detail</span>
@@ -284,14 +353,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="THT Expert System" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/tht.png') }}" alt="THT Expert System" class="project-img" width="1024"
+                  height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Python</span><span>Certainty Factor</span><span>Flask</span>
             </div>
             <h3 class="project-title">THT Expert System</h3>
-            <p class="project-desc">Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk menangani ketidakpastian.</p>
+            <p class="project-desc">Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk
+              menangani ketidakpastian.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#tht" class="btn-project">
                 <span>View Detail</span>
@@ -307,14 +378,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Student Lifestyle Dashboard" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/lifestyle.png') }}" alt="Student Lifestyle Dashboard" class="project-img"
+                  width="1024" height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Data Analysis</span><span>Dashboard</span><span>Visualization</span>
             </div>
             <h3 class="project-title">Student Lifestyle Dashboard</h3>
-            <p class="project-desc">Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan pola hidup dan kebiasaan belajar.</p>
+            <p class="project-desc">Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan
+              pola hidup dan kebiasaan belajar.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#lifestyle" class="btn-project">
                 <span>View Detail</span>
@@ -330,14 +403,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Mindmeter" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/project-ml.png') }}" alt="Mindmeter" class="project-img" width="1024"
+                  height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Data Science</span><span>Python</span><span>ML</span>
             </div>
             <h3 class="project-title">Mindmeter</h3>
-            <p class="project-desc">Platform untuk mengevaluasi parameter kesejahteraan mental menggunakan analisis data dan machine learning.</p>
+            <p class="project-desc">Platform untuk mengevaluasi parameter kesejahteraan mental menggunakan analisis data
+              dan machine learning.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#mindmeter" class="btn-project">
                 <span>View Detail</span>
@@ -353,14 +428,16 @@
           <div class="project-body">
             <div class="project-img-wrap">
               <picture>
-                <img src="{{ asset('assets/project-ml.png') }}" alt="Student Interest Clustering" class="project-img" width="1024" height="1024" loading="lazy" decoding="async"/>
+                <img src="{{ asset('assets/clustering.png') }}" alt="Student Interest Clustering" class="project-img"
+                  width="1024" height="1024" loading="lazy" decoding="async" />
               </picture>
             </div>
             <div class="project-tags">
               <span>Python</span><span>K-Means</span><span>Clustering</span>
             </div>
             <h3 class="project-title">Student Interest Clustering</h3>
-            <p class="project-desc">Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data survei guna memahami pola peminatan.</p>
+            <p class="project-desc">Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data
+              survei guna memahami pola peminatan.</p>
             <div class="project-footer">
               <a href="{{ route('projects') }}#clustering" class="btn-project">
                 <span>View Detail</span>
@@ -386,7 +463,8 @@
             <span class="timeline-date">2023 — PRESENT</span>
             <h3>Ketua Divisi BUMH</h3>
             <p class="timeline-org">Himpunan Mahasiswa Informatika</p>
-            <p class="timeline-desc">Memimpin dan mengelola kegiatan bisnis dan usaha mahasiswa untuk mendukung program kerja himpunan serta pengembangan wirausaha mahasiswa.</p>
+            <p class="timeline-desc">Memimpin dan mengelola kegiatan bisnis dan usaha mahasiswa untuk mendukung program
+              kerja himpunan serta pengembangan wirausaha mahasiswa.</p>
           </div>
         </div>
 
@@ -396,7 +474,8 @@
             <span class="timeline-date">2022 — 2023</span>
             <h3>Remote Work Program Participant</h3>
             <p class="timeline-org">Remote Internship Program</p>
-            <p class="timeline-desc">Berpartisipasi dalam program kerja jarak jauh, mengembangkan keterampilan kolaborasi tim virtual dan manajemen proyek digital.</p>
+            <p class="timeline-desc">Berpartisipasi dalam program kerja jarak jauh, mengembangkan keterampilan
+              kolaborasi tim virtual dan manajemen proyek digital.</p>
           </div>
         </div>
 
@@ -406,7 +485,8 @@
             <span class="timeline-date">2023</span>
             <h3>Project Capstone Developer</h3>
             <p class="timeline-org">Universitas — Final Year Project</p>
-            <p class="timeline-desc">Mengembangkan solusi perangkat lunak komprehensif sebagai proyek akhir, mengintegrasikan berbagai teknologi dan metodologi pengembangan modern.</p>
+            <p class="timeline-desc">Mengembangkan solusi perangkat lunak komprehensif sebagai proyek akhir,
+              mengintegrasikan berbagai teknologi dan metodologi pengembangan modern.</p>
           </div>
         </div>
 
@@ -418,8 +498,9 @@
       <div class="section-label">05 / CONTACT</div>
       <div class="contact-inner">
         <div class="contact-left">
-          <h2 class="contact-title">LET'S WORK<br/><span class="title-accent">TOGETHER</span></h2>
-          <p class="contact-sub">Punya proyek menarik? Mari berkolaborasi dan wujudkan ide Anda menjadi solusi digital yang luar biasa.</p>
+          <h2 class="contact-title">LET'S WORK<br /><span class="title-accent">TOGETHER</span></h2>
+          <p class="contact-sub">Punya proyek menarik? Mari berkolaborasi dan wujudkan ide Anda menjadi solusi digital
+            yang luar biasa.</p>
           <div class="contact-info">
             <div class="info-item">
               <span class="material-symbols-outlined">mail</span>
@@ -431,32 +512,45 @@
             </div>
           </div>
           <div class="social-links">
-            <a href="https://www.linkedin.com/in/rafli-maulana/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <a href="https://www.linkedin.com/in/rafli-maulana/" class="social-link" aria-label="LinkedIn"
+              target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
             </a>
-            <a href="https://github.com/raflimaulana" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <a href="https://github.com/Rafli0m" class="social-link" aria-label="GitHub" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
             </a>
-            <a href="https://x.com/raflimaulana" class="social-link" aria-label="X / Twitter" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <a href="https://x.com/raflimaulana" class="social-link" aria-label="X / Twitter" target="_blank"
+              rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
             </a>
           </div>
         </div>
         <div class="contact-right">
-          <form class="contact-form" id="contact-form" action="{{ route('contact.store') }}" method="post" data-endpoint="{{ route('contact.store') }}" data-mailto="rafli.maulana@email.com">
+          <form class="contact-form" id="contact-form" action="{{ route('contact.store') }}" method="post"
+            data-endpoint="{{ route('contact.store') }}" data-mailto="rafli.maulana@email.com">
             @csrf
             <div class="form-group">
-              <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required/>
+              <input type="text" id="name" name="name" placeholder=" " autocomplete="name" required />
               <label for="name">Your Name</label>
               <div class="form-line"></div>
             </div>
             <div class="form-group">
-              <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required/>
+              <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required />
               <label for="email">Email Address</label>
               <div class="form-line"></div>
             </div>
             <div class="form-group">
-              <input type="text" id="subject" name="subject" placeholder=" "/>
+              <input type="text" id="subject" name="subject" placeholder=" " />
               <label for="subject">Subject</label>
               <div class="form-line"></div>
             </div>
@@ -480,11 +574,13 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-logo">
-        <img src="{{ asset('assets/rafli-logo.svg') }}" alt="Rafli Maulana" class="brand-logo brand-logo--footer" width="58" height="58"/>
+        <img src="{{ asset('assets/rafli-logo.svg') }}" alt="Rafli Maulana" class="brand-logo brand-logo--footer"
+          width="58" height="58" />
       </div>
       <div class="footer-copy">© 2026 RAFLI MAULANA · ENGINEERED FOR PRECISION</div>
       <ul class="footer-links">
-        <li><a href="https://www.linkedin.com/in/rafli-maulana/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://www.linkedin.com/in/rafli-maulana/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </li>
         <li><a href="https://github.com/raflimaulana" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://x.com/raflimaulana" target="_blank" rel="noopener noreferrer">Twitter</a></li>
       </ul>
@@ -493,4 +589,5 @@
 
   <script src="{{ asset('script.js') }}"></script>
 </body>
+
 </html>

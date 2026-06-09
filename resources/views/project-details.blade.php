@@ -45,8 +45,8 @@
           'number' => '01',
           'type' => 'Decision Support System',
           'title' => 'Decision Support System (PROMETHEE)',
-          'image' => 'assets/project-ml.png',
-          'webp' => 'assets/project-ml.png',
+          'image' => 'assets/promethee.png',
+          'webp' => 'assets/promethee.png',
           'alt' => 'Project Promethee',
           'tags' => ['Python', 'PROMETHEE', 'Data Analysis'],
           'summary' => 'Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan analisis multikriteria berbasis Python.',
@@ -54,6 +54,7 @@
           'role' => 'Data Modeling & Logic',
           'focus' => 'Multicriteria Decision Analysis',
           'status' => 'Algorithm Ready',
+          'github' => 'https://github.com/Rafli0m/Project-Promethee',
           'points' => ['Implementasi algoritma PROMETHEE', 'Analisis kriteria pembobotan', 'Pemeringkatan alternatif yang efisien'],
         ],
         [
@@ -61,8 +62,8 @@
           'number' => '02',
           'type' => 'Expert System',
           'title' => 'Fuzzy Stress Level Detection',
-          'image' => 'assets/project-ml.png',
-          'webp' => 'assets/project-ml.png',
+          'image' => 'assets/project-fuzzy.png',
+          'webp' => 'assets/project-fuzzy.png',
           'alt' => 'Fuzzy Stress Level',
           'tags' => ['Python', 'Fuzzy Logic', 'Inference System'],
           'summary' => 'Sistem pakar berbasis logika Fuzzy untuk menganalisis dan mendeteksi tingkat stres mahasiswa berdasarkan data gaya hidup.',
@@ -70,6 +71,7 @@
           'role' => 'Fuzzy Rules & Engine',
           'focus' => 'Fuzzy inference, stress detection',
           'status' => 'Core Logic Completed',
+          'github' => 'https://github.com/Rafli0m/fuzzy_stres-level',
           'points' => ['Desain aturan logika fuzzy (fuzzy rules)', 'Fuzzifikasi dan defuzzifikasi', 'Penerapan pada metrik kesehatan mental'],
         ],
         [
@@ -77,8 +79,8 @@
           'number' => '03',
           'type' => 'Diagnostic System',
           'title' => 'THT Expert System',
-          'image' => 'assets/project-ml.png',
-          'webp' => 'assets/project-ml.png',
+          'image' => 'assets/tht.png',
+          'webp' => 'assets/tht.png',
           'alt' => 'THT Expert System',
           'tags' => ['Python', 'Certainty Factor', 'Flask'],
           'summary' => 'Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk menangani tingkat ketidakpastian gejala.',
@@ -86,6 +88,7 @@
           'role' => 'Backend & Knowledge Base',
           'focus' => 'Medical diagnostic flow',
           'status' => 'Flask API Ready',
+          'github' => 'https://github.com/Rafli0m/tht-expert-system',
           'points' => ['Basis pengetahuan penyakit THT', 'Kalkulasi Certainty Factor', 'Antarmuka berbasis web dengan Flask'],
         ],
         [
@@ -93,8 +96,8 @@
           'number' => '04',
           'type' => 'Data Dashboard',
           'title' => 'Student Lifestyle Dashboard',
-          'image' => 'assets/project-ml.png',
-          'webp' => 'assets/project-ml.png',
+          'image' => 'assets/lifestyle.png',
+          'webp' => 'assets/lifestyle.png',
           'alt' => 'Student Lifestyle Dashboard',
           'tags' => ['Data Analysis', 'Dashboard', 'Visualization'],
           'summary' => 'Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan pola hidup, kebiasaan belajar, dan kesejahteraan.',
@@ -102,6 +105,7 @@
           'role' => 'Data Visualization',
           'focus' => 'Exploratory Data Analysis',
           'status' => 'Dashboard Ready',
+          'github' => 'https://github.com/Rafli0m/student-lifestyle-dashboard',
           'points' => ['Pembersihan dan manipulasi data', 'Pembuatan chart dan grafik interaktif', 'Identifikasi korelasi kebiasaan belajar'],
         ],
         [
@@ -118,6 +122,7 @@
           'role' => 'Predictive Modeling',
           'focus' => 'Mental health analytics',
           'status' => 'Model Evaluation',
+          'github' => 'https://github.com/Rafli0m/Mindmeter',
           'points' => ['Analisis kumpulan data psikologis', 'Pengembangan model machine learning', 'Evaluasi performa klasifikasi'],
         ],
         [
@@ -125,8 +130,8 @@
           'number' => '06',
           'type' => 'Data Clustering',
           'title' => 'Student Interest Clustering',
-          'image' => 'assets/project-ml.png',
-          'webp' => 'assets/project-ml.png',
+          'image' => 'assets/clustering.png',
+          'webp' => 'assets/clustering.png',
           'alt' => 'Student Interest Clustering',
           'tags' => ['Python', 'K-Means', 'Clustering'],
           'summary' => 'Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data survei guna memahami pola peminatan.',
@@ -134,6 +139,7 @@
           'role' => 'Unsupervised Learning',
           'focus' => 'K-Means algorithm, segmentation',
           'status' => 'Analysis Complete',
+          'github' => 'https://github.com/Rafli0m/student-interest-clustering',
           'points' => ['Eksplorasi data minat mahasiswa', 'Penentuan nilai K optimal (Elbow method)', 'Visualisasi hasil klaster'],
         ],
       ];
@@ -240,6 +246,15 @@
                 Discuss Project
                 <span class="material-symbols-outlined">arrow_forward</span>
               </a>
+              @if(isset($project['github']))
+              <a href="{{ $project['github'] }}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="border:1px solid rgba(59,73,76,.6); padding:0 24px; color:var(--cyan); display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-family:var(--font-mono); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; transition:all 0.3s; margin-left:12px; height:48px; border-radius:4px; background:transparent;">
+                View Code
+                <span class="material-symbols-outlined" style="font-size:18px;">open_in_new</span>
+              </a>
+              <style>
+                .project-detail-actions .btn-secondary:hover { border-color:var(--cyan); background:rgba(0,229,255,0.05); }
+              </style>
+              @endif
             </div>
           </div>
         </article>
