@@ -504,7 +504,7 @@
           <div class="contact-info">
             <div class="info-item">
               <span class="material-symbols-outlined">mail</span>
-              <a class="contact-email" href="mailto:rafli.maulana@email.com">rafli.maulana@email.com</a>
+              <a class="contact-email" href="mailto:raflimaulana13158@gmail.com">raflimaulana13158@gmail.com</a>
             </div>
             <div class="info-item">
               <span class="material-symbols-outlined">location_on</span>
