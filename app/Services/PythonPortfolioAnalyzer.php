@@ -15,18 +15,22 @@ class PythonPortfolioAnalyzer
             return $this->fallback();
         }
 
-        $process = new Process([$python, $script]);
-        $process->setInput(json_encode($payload, JSON_THROW_ON_ERROR));
-        $process->setTimeout(5);
-        $process->run();
+        try {
+            $process = new Process([$python, $script]);
+            $process->setInput(json_encode($payload, JSON_THROW_ON_ERROR));
+            $process->setTimeout(5);
+            $process->run();
 
-        if (! $process->isSuccessful()) {
-            return $this->fallback($process->getErrorOutput());
+            if (! $process->isSuccessful()) {
+                return $this->fallback($process->getErrorOutput());
+            }
+
+            $decoded = json_decode($process->getOutput(), true);
+
+            return is_array($decoded) ? $decoded : $this->fallback('Invalid Python JSON output');
+        } catch (\Throwable $e) {
+            return $this->fallback($e->getMessage());
         }
-
-        $decoded = json_decode($process->getOutput(), true);
-
-        return is_array($decoded) ? $decoded : $this->fallback('Invalid Python JSON output');
     }
 
     private function fallback(?string $reason = null): array
