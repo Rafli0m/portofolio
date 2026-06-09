@@ -173,8 +173,8 @@
             <span>View Projects</span>
             <span class="material-symbols-outlined">arrow_forward</span>
           </a>
-          <a href="{{ asset('assets/documents/CV_Rafli_Maulana.pdf') }}" class="btn-secondary" id="cv-btn"
-            download="CV_Rafli_Maulana.pdf">
+          <a href="{{ asset('assets/rafli maulana cv.pdf') }}" class="btn-secondary" id="cv-btn"
+            download="rafli_maulana_cv.pdf">
             <span class="material-symbols-outlined">download</span>
             <span>Download CV</span>
           </a>
