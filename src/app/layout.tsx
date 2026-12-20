@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import ChatAssistant from '@/components/ChatAssistant';
 import ScrollEffects from '@/components/ScrollEffects';
 import { SITE_CONFIG } from '@/data/portfolio';
 import './globals.css';
@@ -101,6 +102,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
         <ScrollEffects />
         {children}
+        <ChatAssistant />
       </body>
     </html>
   );
