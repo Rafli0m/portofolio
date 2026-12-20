@@ -131,10 +131,9 @@ test('certificate dialog keeps focus inside and restores the trigger', async ({ 
   await expect(opener).toBeFocused();
 });
 
-test('home opens the intro automatically and lets visitors skip or replay it', async ({ page }) => {
+test('home opens the intro automatically and lets visitors skip it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const trigger = page.getByRole('button', { name: 'Putar Intro' });
   const intro = page.getByRole('dialog', { name: 'RAFLI MAULANA' });
   const skip = intro.getByRole('button', { name: 'Lewati Intro' });
   await expect(skip).toBeFocused();
@@ -144,13 +143,12 @@ test('home opens the intro automatically and lets visitors skip or replay it', a
   await page.reload({ waitUntil: 'domcontentloaded' });
   await expect(intro).toBeVisible();
   await expect(intro).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Putar Intro' })).toHaveCount(0);
 
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await trigger.click();
-  await expect(intro.getByRole('button', { name: 'Tutup Intro' })).toBeFocused();
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await expect(skip).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(intro).toHaveCount(0);
-  await expect(trigger).toBeFocused();
 });
 
 test('the loading screen covers the homepage before JavaScript hydrates', async ({ page }) => {

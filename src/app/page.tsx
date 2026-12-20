@@ -5,7 +5,7 @@ import ContactForm from '@/components/ContactForm';
 import { ContactQrSvg, FocusCardIcon, HeroDoodles } from '@/components/EditorialIcons';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
-import PortfolioIntro, { EntryIntro } from '@/components/PortfolioIntro';
+import { EntryIntro } from '@/components/PortfolioIntro';
 import ProjectsSection from '@/components/ProjectsSection';
 import SectionRail from '@/components/SectionRail';
 import SectionStrip from '@/components/SectionStrip';
@@ -170,7 +170,6 @@ export default function HomePage() {
                     </span>
                     <span>{SITE_CONFIG.name}</span>
                   </a>
-                  <PortfolioIntro />
                 </div>
               </div>
             </div>

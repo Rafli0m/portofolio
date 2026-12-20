@@ -24,11 +24,9 @@ const SCATTER_POINTS = [
 ] as const;
 
 export default function LoadingScreen({
-  automatic,
   pending = false,
   onClose,
 }: {
-  automatic: boolean;
   pending?: boolean;
   onClose: () => void;
 }) {
@@ -40,7 +38,6 @@ export default function LoadingScreen({
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
-      if (!automatic) return;
       const timer = window.setTimeout(onClose, 650);
       return () => window.clearTimeout(timer);
     }
@@ -65,7 +62,7 @@ export default function LoadingScreen({
 
     frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
-  }, [automatic, onClose, pending]);
+  }, [onClose, pending]);
 
   useEffect(() => {
     if (phase !== 'exiting') return;
@@ -123,7 +120,7 @@ export default function LoadingScreen({
           data-dialog-focus
           onClick={onClose}
         >
-          <span>{automatic ? 'LEWATI INTRO' : 'TUTUP INTRO'}</span>
+          <span>LEWATI INTRO</span>
           <span className="material-symbols-outlined" aria-hidden="true">
             east
           </span>

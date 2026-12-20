@@ -329,35 +329,6 @@
   font-size: 15px;
 }
 
-.hero-scroll-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-  transition: color 0.2s ease;
-}
-
-.hero-scroll-hint:hover {
-  color: var(--matte-black);
-}
-
-.intro-trigger {
-  background: transparent;
-  border: 0;
-  padding: 8px 0;
-  cursor: pointer;
-}
-
-.intro-trigger .material-symbols-outlined {
-  font-size: 18px;
-}
-
 .hero-right {
   position: relative;
   display: flex;
