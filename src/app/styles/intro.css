@@ -1,4 +1,24 @@
 /* MATHEMATICAL DATA SCIENCE PRELOADER SCREEN */
+html[data-intro-entry='pending'],
+html[data-intro-entry='pending'] body {
+  background: #0A0A0A;
+  overflow: hidden;
+}
+
+html[data-intro-entry='pending'] .editorial-page,
+html[data-intro-entry='pending'] .skip-link {
+  visibility: hidden;
+}
+
+html[data-intro-entry='pending'] .intro-modal.is-pending {
+  display: flex;
+  z-index: 9999;
+}
+
+.intro-modal.is-pending .ds-preloader-skip {
+  visibility: hidden;
+}
+
 .ds-preloader {
   position: fixed;
   inset: 0;

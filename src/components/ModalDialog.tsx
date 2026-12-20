@@ -5,16 +5,17 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 interface ModalDialogProps {
   labelledBy: string;
   className?: string;
+  active?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
 
-export default function ModalDialog({ labelledBy, className = '', onClose, children }: ModalDialogProps) {
+export default function ModalDialog({ labelledBy, className = '', active = true, onClose, children }: ModalDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog || !active) return;
 
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
@@ -29,13 +30,14 @@ export default function ModalDialog({ labelledBy, className = '', onClose, child
         previousFocus.focus({ preventScroll: true });
       }
     };
-  }, []);
+  }, [active]);
 
   return (
     <dialog
       ref={dialogRef}
       className={`modal-backdrop ${className}`}
       aria-labelledby={labelledBy}
+      aria-hidden={active ? undefined : true}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

@@ -117,6 +117,31 @@ test('home opens the intro automatically and lets visitors skip or replay it', a
   await expect(trigger).toBeFocused();
 });
 
+test('the loading screen covers the homepage before JavaScript hydrates', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  let releaseScripts!: () => void;
+  const scriptsReady = new Promise<void>((resolve) => { releaseScripts = resolve; });
+  await page.route('**/_next/static/**/*.js', async (route) => {
+    await scriptsReady;
+    await route.continue();
+  });
+
+  const loadingScreen = page.locator('.intro-modal .ds-preloader');
+  const homepage = page.locator('.editorial-page');
+  try {
+    await page.goto('/', { waitUntil: 'commit' });
+    await expect(loadingScreen).toBeVisible();
+    await expect(homepage).toBeHidden();
+    await expect(page.locator('.intro-modal')).not.toHaveAttribute('open', '');
+  } finally {
+    releaseScripts();
+  }
+
+  await expect(page.getByRole('button', { name: 'Lewati Intro' })).toBeFocused();
+  await expect(loadingScreen).toHaveCount(0);
+  await expect(homepage).toBeVisible();
+});
+
 test('the entry intro closes automatically with reduced motion', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   const intro = page.getByRole('dialog', { name: 'RAFLI MAULANA' });

@@ -5,7 +5,7 @@ import ContactForm from '@/components/ContactForm';
 import { ContactQrSvg, FocusCardIcon, HeroDoodles } from '@/components/EditorialIcons';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
-import PortfolioIntro from '@/components/PortfolioIntro';
+import PortfolioIntro, { EntryIntro } from '@/components/PortfolioIntro';
 import ProjectsSection from '@/components/ProjectsSection';
 import SectionRail from '@/components/SectionRail';
 import SectionStrip from '@/components/SectionStrip';
@@ -29,6 +29,8 @@ import {
 
 export default function HomePage() {
   return (
+    <>
+    <EntryIntro />
     <div className="editorial-page">
       <div className="page-ambient-grid" aria-hidden="true" />
       <Navbar variant="home" />
@@ -755,5 +757,6 @@ export default function HomePage() {
 
       <Footer variant="home" />
     </div>
+    </>
   );
 }

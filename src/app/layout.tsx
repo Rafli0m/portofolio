@@ -79,7 +79,24 @@ export default function RootLayout({
     <html
       lang="id"
       className={`${fredoka.variable} ${plusJakarta.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (location.pathname === '/' && (!location.hash || location.hash === '#home')) {
+                document.documentElement.dataset.introEntry = 'pending';
+                setTimeout(function () {
+                  if (document.documentElement.dataset.introEntry === 'pending') {
+                    document.documentElement.dataset.introEntry = 'expired';
+                  }
+                }, 10000);
+              }
+            `,
+          }}
+        />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
         <ScrollEffects />

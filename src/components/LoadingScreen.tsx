@@ -25,15 +25,19 @@ const SCATTER_POINTS = [
 
 export default function LoadingScreen({
   automatic,
+  pending = false,
   onClose,
 }: {
   automatic: boolean;
+  pending?: boolean;
   onClose: () => void;
 }) {
   const [phase, setPhase] = useState<LoaderPhase>('running');
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (pending) return;
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       if (!automatic) return;
@@ -61,7 +65,7 @@ export default function LoadingScreen({
 
     frameId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(frameId);
-  }, [automatic, onClose]);
+  }, [automatic, onClose, pending]);
 
   useEffect(() => {
     if (phase !== 'exiting') return;
@@ -82,7 +86,12 @@ export default function LoadingScreen({
   const dashOffset = curveLength - (effectiveCurve / 100) * curveLength;
 
   return (
-    <ModalDialog labelledBy="intro-title" className="intro-modal" onClose={onClose}>
+    <ModalDialog
+      labelledBy="intro-title"
+      className={`intro-modal${pending ? ' is-pending' : ''}`}
+      active={!pending}
+      onClose={onClose}
+    >
       <div
         className={`ds-preloader${phase === 'exiting' ? ' is-exiting' : ''}`}
       >
