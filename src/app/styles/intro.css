@@ -1,0 +1,224 @@
+/* MATHEMATICAL DATA SCIENCE PRELOADER SCREEN */
+.ds-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  transition: transform 0.56s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.ds-preloader.is-exiting {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+
+.ds-preloader-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 88%);
+}
+
+.ds-preloader-corners {
+  position: absolute;
+  inset: 28px 36px 56px 64px;
+  pointer-events: none;
+}
+
+.ds-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-mono);
+}
+
+.ds-corner span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.ds-corner code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-corner.top-left {
+  top: 0;
+  left: 0;
+}
+
+.ds-corner.top-right {
+  top: 0;
+  right: 0;
+  text-align: right;
+}
+
+.ds-corner.bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.ds-corner.bottom-right {
+  bottom: 0;
+  right: 0;
+  text-align: right;
+}
+
+.ds-preloader-skip {
+  position: absolute;
+  top: 76px;
+  right: 32px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ds-preloader-skip:hover {
+  background: #FFFFFF;
+  color: #0C0C0C;
+  border-color: #FFFFFF;
+}
+
+.ds-preloader-skip .material-symbols-outlined {
+  font-size: 14px;
+}
+
+.ds-preloader-core {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.ds-plot-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+}
+
+.ds-plot-topbar,
+.ds-plot-axis-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.ds-plot-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 6px 0 4px;
+}
+
+.ds-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ds-dot-light {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.ds-dot-ring {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  margin-left: -6px;
+}
+
+.ds-brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+
+.ds-progress-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ds-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+}
+
+.ds-stage-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ds-percent-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ds-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  transform-origin: left center;
+  will-change: transform;
+}

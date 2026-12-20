@@ -22,21 +22,25 @@ const TECH_KEYWORDS: Record<string, string[]> = {
 
 const PROJECT_KEYWORDS: Record<string, string[]> = {
   web_app: ['website', 'web', 'aplikasi', 'sistem', 'backend', 'frontend'],
-  data_science: ['data', 'analisis', 'prediksi', 'forecast', 'model', 'machine learning'],
+  data_science: ['data', 'analisis', 'prediksi', 'forecast', 'forecasting', 'model', 'machine learning'],
   collaboration: ['kerja sama', 'kolaborasi', 'freelance', 'project', 'hire'],
 };
 
 const URGENT_WORDS = ['urgent', 'cepat', 'segera', 'deadline', 'minggu ini', 'hari ini'];
 
 function normalize(text: string): string {
-  return text.toLowerCase().replace(/\s+/g, ' ').trim();
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function hasKeyword(text: string, keyword: string): boolean {
+  return text.includes(` ${normalize(keyword)} `);
 }
 
 function findMatches(text: string, dictionary: Record<string, string[]>): string[] {
   const matches: string[] = [];
 
   for (const [label, keywords] of Object.entries(dictionary)) {
-    if (keywords.some((keyword) => text.includes(keyword))) {
+    if (keywords.some((keyword) => hasKeyword(text, keyword))) {
       matches.push(label);
     }
   }
@@ -56,19 +60,19 @@ function buildSummary(category: string, technologies: string[], priority: number
 export function analyzeContactPayload(payload: Pick<ContactPayload, 'subject' | 'message'>): ContactAnalysis {
   const subject = normalize(payload.subject || '');
   const message = normalize(payload.message || '');
-  const combined = `${subject} ${message}`.trim();
+  const combined = ` ${subject} ${message} `;
 
   const technologies = findMatches(combined, TECH_KEYWORDS);
   const categories = findMatches(combined, PROJECT_KEYWORDS);
 
   let priority = 1;
-  if (URGENT_WORDS.some((word) => combined.includes(word))) {
+  if (URGENT_WORDS.some((word) => hasKeyword(combined, word))) {
     priority += 2;
   }
   if (message.length > 280) {
     priority += 1;
   }
-  if (combined.includes('budget') || combined.includes('harga') || combined.includes('biaya')) {
+  if (['budget', 'harga', 'biaya'].some((word) => hasKeyword(combined, word))) {
     priority += 1;
   }
 

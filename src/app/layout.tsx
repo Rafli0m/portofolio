@@ -1,27 +1,30 @@
 import type { Metadata, Viewport } from 'next';
-import { Fredoka, Plus_Jakarta_Sans, Space_Mono } from 'next/font/google';
-import CustomCursor from '@/components/CustomCursor';
+import localFont from 'next/font/local';
 import ScrollEffects from '@/components/ScrollEffects';
 import { SITE_CONFIG } from '@/data/portfolio';
 import './globals.css';
 
-const fredoka = Fredoka({
-  subsets: ['latin'],
-  weight: ['600', '700'],
+const fredoka = localFont({
+  src: './fonts/fredoka-latin.woff2',
+  weight: '600 700',
   variable: '--font-fredoka',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const plusJakarta = localFont({
+  src: './fonts/plus-jakarta-sans-latin.woff2',
+  weight: '400 800',
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const spaceMono = Space_Mono({
-  subsets: ['latin'],
-  weight: ['400', '700'],
+const spaceMono = localFont({
+  src: [
+    { path: './fonts/space-mono-regular-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/space-mono-bold-latin.woff2', weight: '700', style: 'normal' },
+  ],
+  adjustFontFallback: false,
+  preload: false,
   variable: '--font-spacemono',
   display: 'swap',
 });
@@ -77,14 +80,8 @@ export default function RootLayout({
       lang="id"
       className={`${fredoka.variable} ${plusJakarta.variable} ${spaceMono.variable}`}
     >
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>
-        <CustomCursor />
+        <a href="#main-content" className="skip-link">Lewati ke konten utama</a>
         <ScrollEffects />
         {children}
       </body>

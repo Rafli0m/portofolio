@@ -1,0 +1,81 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --canvas: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #F5F5F5;
+  --matte-black: #0C0C0C;
+  --matte-deep: #060606;
+  --ink: #0C0C0C;
+  --ink-muted: #525252;
+  --line: rgba(12, 12, 12, 0.16);
+  --line-strong: rgba(12, 12, 12, 0.35);
+  --font-display: var(--font-fredoka), 'Fredoka', sans-serif;
+  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-mono: var(--font-spacemono), 'Space Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/material-symbols-outlined.woff2") format("woff2");
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: "liga";
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(a, button, [tabindex="0"]):focus-visible {
+  outline: 2px solid #4764d9;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--matte-black);
+  color: var(--surface);
+  translate: 0 calc(-100% - 24px);
+}
+
+.skip-link:focus {
+  translate: 0;
+}
+
+#main-content {
+  scroll-margin-top: 68px;
+}

@@ -31,17 +31,25 @@ export default function StatCounter({ stats }: StatCounterProps) {
       if (hasAnimatedRef.current) return;
       hasAnimatedRef.current = true;
 
-      const duration = 900;
+      const duration = 760;
       const startTime = performance.now();
 
       const tick = (now: number) => {
         const progress = Math.min((now - startTime) / duration, 1);
-        setCounts(stats.map((stat) => Math.max(1, Math.floor(progress * stat.target))));
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const nextValues = stats.map((stat) =>
+          progress < 1 ? Math.max(1, Math.floor(eased * stat.target)) : stat.target
+        );
+
+        setCounts((prev) => {
+          for (let i = 0; i < nextValues.length; i += 1) {
+            if (prev[i] !== nextValues[i]) return nextValues;
+          }
+          return prev;
+        });
 
         if (progress < 1) {
           frameId = window.requestAnimationFrame(tick);
-        } else {
-          setCounts(stats.map((stat) => stat.target));
         }
       };
 
@@ -77,7 +85,6 @@ export default function StatCounter({ stats }: StatCounterProps) {
               <span className="stat-number" data-target={stat.target}>
                 {counts[index] ?? stat.target}
               </span>
-              <span className="stat-plus">+</span>
             </div>
             <span className="stat-label">{stat.label}</span>
           </div>

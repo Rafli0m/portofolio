@@ -1,3 +1,5 @@
+import { PROJECTS } from './projects';
+
 export interface SkillItem {
   icon: string;
   label: string;
@@ -29,28 +31,6 @@ export interface EducationItem {
   period: string;
   title: string;
   institution: string;
-}
-
-export type ProjectCategory = 'ml' | 'expert' | 'dss';
-
-export interface ProjectItem {
-  id: string;
-  number: string;
-  category: ProjectCategory;
-  type: string;
-  title: string;
-  image: string;
-  alt: string;
-  cardTags: string[];
-  detailTags: string[];
-  shortDescription: string;
-  summary: string;
-  integration: string;
-  role: string;
-  focus: string;
-  status: string;
-  github: string;
-  points: string[];
 }
 
 export interface ProfileSpecItem {
@@ -109,10 +89,10 @@ export const SITE_CONFIG = {
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://raflimaulana.dev',
   email: 'raflimaulana13158@gmail.com',
   location: 'Yogyakarta, Indonesia',
-  availability: 'Available for Work · 2026',
+  availability: 'Terbuka untuk Kolaborasi',
   cvUrl: '/assets/rafli-maulana-cv.pdf?v=2',
   cvDownloadName: 'rafli_maulana_cv.pdf',
-  heroCaption: 'Selected Data & ML Works · Until 2026',
+  heroCaption: 'Proyek Pilihan di Bidang Data dan ML',
   helloParagraphs: [
     'Saya Rafli Maulana, mahasiswa aktif Program Studi Informatika Universitas Teknologi Yogyakarta yang berfokus pada Data Analytics, Data Science, dan Machine Learning.',
     'Saya berpengalaman mengolah, menganalisis, serta memvisualisasikan data melalui berbagai proyek mulai dari clustering K-Means, dashboard interaktif, sistem pendukung keputusan PROMETHEE, hingga sistem pakar berbasis Fuzzy Logic & Certainty Factor.',
@@ -121,13 +101,6 @@ export const SITE_CONFIG = {
     'Punya proyek analisis data, machine learning, atau sistem cerdas yang ingin dibangun? Mari berkolaborasi dan wujudkan solusinya.',
   footerCopy: '© 2026 RAFLI MAULANA · DATA SCIENCE & INTELLIGENT SYSTEMS',
 } as const;
-
-export const STATS: StatItem[] = [
-  { target: 10, label: 'Projects' },
-  { target: 10, label: 'Verified Certs' },
-  { target: 3, label: 'Years Learning' },
-  { target: 12, label: 'Tech Skills' },
-];
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
@@ -211,7 +184,7 @@ export const FOCUS_CARDS: FocusCard[] = [
     id: 'analysis',
     title: 'Data Analysis',
     subtitle: 'EDA, Statistik & Visualisasi',
-    href: '/projects#lifestyle',
+    href: '/projects#umkm-success',
     iconKey: 'analysis',
   },
   {
@@ -284,12 +257,12 @@ export const PROFILE_SPECS: ProfileSpecItem[] = [
 ];
 
 export const SECTION_CHAPTERS: SectionChapter[] = [
-  { id: 'home', code: '01', label: 'Hero' },
-  { id: 'about', code: '02', label: 'About' },
-  { id: 'focus', code: '03', label: 'Focus' },
-  { id: 'projects', code: '04', label: 'Projects' },
-  { id: 'certificates', code: '05', label: 'Certificates' },
-  { id: 'contact', code: '06', label: 'Contact' },
+  { id: 'home', code: '01', label: 'Beranda' },
+  { id: 'about', code: '02', label: 'Tentang' },
+  { id: 'focus', code: '03', label: 'Fokus' },
+  { id: 'projects', code: '04', label: 'Proyek' },
+  { id: 'certificates', code: '05', label: 'Sertifikat' },
+  { id: 'contact', code: '06', label: 'Kontak' },
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
@@ -455,162 +428,11 @@ export const CERTIFICATES: CertificateItem[] = [
   },
 ];
 
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'promethee',
-    number: '01',
-    category: 'dss',
-    type: 'Decision Support System',
-    title: 'Decision Support System (PROMETHEE)',
-    image: '/assets/promethee.png',
-    alt: 'Project Promethee',
-    cardTags: ['Python', 'PROMETHEE', 'DSS'],
-    detailTags: ['Python', 'PROMETHEE', 'Data Analysis'],
-    shortDescription:
-      'Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan analisis multikriteria berbasis Python.',
-    summary:
-      'Sistem Pendukung Keputusan menggunakan metode PROMETHEE untuk perankingan dan analisis multikriteria berbasis Python.',
-    integration:
-      'Dapat diintegrasikan dengan aplikasi web Next.js sebagai UI dashboard yang menampilkan hasil analisis keputusan.',
-    role: 'Data Modeling & Logic',
-    focus: 'Multicriteria Decision Analysis',
-    status: 'Algorithm Ready',
-    github: 'https://github.com/Rafli0m/Project-Promethee',
-    points: [
-      'Implementasi algoritma PROMETHEE',
-      'Analisis kriteria pembobotan',
-      'Pemeringkatan alternatif yang efisien',
-    ],
-  },
-  {
-    id: 'fuzzy',
-    number: '02',
-    category: 'expert',
-    type: 'Expert System',
-    title: 'Fuzzy Stress Level Detection',
-    image: '/assets/project-fuzzy.png',
-    alt: 'Fuzzy Stress Level',
-    cardTags: ['Python', 'Fuzzy Logic', 'Expert System'],
-    detailTags: ['Python', 'Fuzzy Logic', 'Inference System'],
-    shortDescription:
-      'Sistem pakar berbasis logika Fuzzy untuk menganalisis tingkat stres mahasiswa berdasarkan metrik psikologis.',
-    summary:
-      'Sistem pakar berbasis logika Fuzzy untuk menganalisis dan mendeteksi tingkat stres mahasiswa berdasarkan data gaya hidup.',
-    integration:
-      'Dapat digabungkan dengan platform survei mahasiswa berbasis Next.js untuk diagnosis stres otomatis.',
-    role: 'Fuzzy Rules & Engine',
-    focus: 'Fuzzy inference, stress detection',
-    status: 'Core Logic Completed',
-    github: 'https://github.com/Rafli0m/fuzzy_stres-level',
-    points: [
-      'Desain aturan logika fuzzy (fuzzy rules)',
-      'Fuzzifikasi dan defuzzifikasi',
-      'Penerapan pada metrik kesehatan mental',
-    ],
-  },
-  {
-    id: 'tht',
-    number: '03',
-    category: 'expert',
-    type: 'Diagnostic System',
-    title: 'THT Expert System',
-    image: '/assets/tht.png',
-    alt: 'THT Expert System',
-    cardTags: ['Python', 'Certainty Factor', 'Flask'],
-    detailTags: ['Python', 'Certainty Factor', 'Flask'],
-    shortDescription:
-      'Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk menangani ketidakpastian.',
-    summary:
-      'Sistem pakar diagnosis penyakit THT yang menerapkan algoritma Certainty Factor untuk menangani tingkat ketidakpastian gejala.',
-    integration:
-      'Dilengkapi dengan web backend berbasis Flask yang siap dikonsumsi oleh aplikasi frontend terpisah.',
-    role: 'Backend & Knowledge Base',
-    focus: 'Medical diagnostic flow',
-    status: 'Flask API Ready',
-    github: 'https://github.com/Rafli0m/tht-expert-system',
-    points: [
-      'Basis pengetahuan penyakit THT',
-      'Kalkulasi Certainty Factor',
-      'Antarmuka berbasis web dengan Flask',
-    ],
-  },
-  {
-    id: 'lifestyle',
-    number: '04',
-    category: 'dss',
-    type: 'Data Dashboard',
-    title: 'Student Lifestyle Dashboard',
-    image: '/assets/lifestyle.png',
-    alt: 'Student Lifestyle Dashboard',
-    cardTags: ['Data Analysis', 'Dashboard', 'Visualization'],
-    detailTags: ['Data Analysis', 'Dashboard', 'Visualization'],
-    shortDescription:
-      'Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan pola hidup dan kebiasaan belajar.',
-    summary:
-      'Dashboard interaktif untuk visualisasi dan eksplorasi data yang berkaitan dengan pola hidup, kebiasaan belajar, dan kesejahteraan.',
-    integration:
-      'Memberikan wawasan analitik yang bisa disajikan ulang melalui dashboard web modern berbasis Next.js.',
-    role: 'Data Visualization',
-    focus: 'Exploratory Data Analysis',
-    status: 'Dashboard Ready',
-    github: 'https://github.com/Rafli0m/student-lifestyle-dashboard',
-    points: [
-      'Pembersihan dan manipulasi data',
-      'Pembuatan chart dan grafik interaktif',
-      'Identifikasi korelasi kebiasaan belajar',
-    ],
-  },
-  {
-    id: 'mindmeter',
-    number: '05',
-    category: 'ml',
-    type: 'Machine Learning',
-    title: 'Mindmeter',
-    image: '/assets/project-ml.png',
-    alt: 'Mindmeter',
-    cardTags: ['Data Science', 'Python', 'ML'],
-    detailTags: ['Data Science', 'Python', 'ML'],
-    shortDescription:
-      'Platform untuk mengevaluasi parameter kesejahteraan mental menggunakan analisis data dan machine learning.',
-    summary:
-      'Platform analisis untuk mengevaluasi parameter kesejahteraan mental menggunakan pendekatan berbasis data dan machine learning.',
-    integration: 'Sebagai model backend (data layer) untuk sistem pemantauan psikologi.',
-    role: 'Predictive Modeling',
-    focus: 'Mental health analytics',
-    status: 'Model Evaluation',
-    github: 'https://github.com/Rafli0m/Mindmeter',
-    points: [
-      'Analisis kumpulan data psikologis',
-      'Pengembangan model machine learning',
-      'Evaluasi performa klasifikasi',
-    ],
-  },
-  {
-    id: 'clustering',
-    number: '06',
-    category: 'ml',
-    type: 'Data Clustering',
-    title: 'Student Interest Clustering',
-    image: '/assets/clustering.png',
-    alt: 'Student Interest Clustering',
-    cardTags: ['Python', 'K-Means', 'Clustering'],
-    detailTags: ['Python', 'K-Means', 'Clustering'],
-    shortDescription:
-      'Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data survei guna memahami pola peminatan.',
-    summary:
-      'Penerapan K-Means clustering untuk mengelompokkan minat mahasiswa berdasarkan data survei guna memahami pola peminatan.',
-    integration:
-      'Mampu menyuplai data segmentasi pengguna untuk personalisasi konten di web aplikasi.',
-    role: 'Unsupervised Learning',
-    focus: 'K-Means algorithm, segmentation',
-    status: 'Analysis Complete',
-    github: 'https://github.com/Rafli0m/student-interest-clustering',
-    points: [
-      'Eksplorasi data minat mahasiswa',
-      'Penentuan nilai K optimal (Elbow method)',
-      'Visualisasi hasil klaster',
-    ],
-  },
+export const STATS: StatItem[] = [
+  { target: PROJECTS.length, label: 'Proyek Pilihan' },
+  { target: CERTIFICATES.length, label: 'Sertifikat' },
+  { target: HARD_SKILLS.length, label: 'Keahlian Teknis' },
+  { target: SOFT_SKILLS.length, label: 'Keahlian Interpersonal' },
 ];
 
 export const EXPERIENCES: ExperienceItem[] = [

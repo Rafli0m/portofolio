@@ -5,12 +5,15 @@ import ContactForm from '@/components/ContactForm';
 import { ContactQrSvg, FocusCardIcon, HeroDoodles } from '@/components/EditorialIcons';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import PortfolioIntro from '@/components/PortfolioIntro';
 import ProjectsSection from '@/components/ProjectsSection';
 import SectionRail from '@/components/SectionRail';
 import SectionStrip from '@/components/SectionStrip';
 import { SocialIcon } from '@/components/SocialIcon';
 import StatCounter from '@/components/StatCounter';
+import { PROJECTS } from '@/data/projects';
 import {
+  CERTIFICATES,
   EDUCATION_ITEMS,
   EXPERIENCES,
   FOCUS_CARDS,
@@ -34,7 +37,7 @@ export default function HomePage() {
       {/* SCREEN 1: FULL-VIEWPORT HERO + KINETIC HORIZON RIBBON */}
       <div className="hero-screen">
         {/* BAND 01: HERO WITH MULTI-LAYER DEPTH PARALLAX */}
-        <header className="band hero-band" id="home">
+        <header className="band hero-band" id="home" tabIndex={-1}>
         <div className="hero-bg-name" aria-hidden="true">
           <span
             className="hero-bg-word hero-bg-word-top parallax-layer"
@@ -99,13 +102,7 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-grid">
             <div className="hero-left">
-              <div
-                className="parallax-layer hero-entry-stagger hero-entry-1"
-                data-parallax-anchor="top"
-                data-parallax-y="0.04"
-                data-parallax-mouse="-0.3"
-                data-parallax-max="32"
-              >
+              <div className="hero-entry-stagger hero-entry-1">
                 <div className="hero-badge-row">
                   <span className="badge-dot" />
                   <span>{SITE_CONFIG.availability}</span>
@@ -114,22 +111,11 @@ export default function HomePage() {
 
               <div className="hero-doodles hero-entry-stagger hero-entry-2">
                 <HeroDoodles />
-                <h1 className="hero-poster-lockup" aria-label="Portfolio Rafli Maulana">
-                  <span
-                    className="poster-quote parallax-layer"
-                    data-parallax-anchor="top"
-                    data-parallax-y="-0.1"
-                    data-parallax-mouse="0.8"
-                    aria-hidden="true"
-                  >
+                <h1 className="hero-poster-lockup" aria-label="Portofolio Rafli Maulana">
+                  <span className="poster-quote" aria-hidden="true">
                     &ldquo;
                   </span>
-                  <span
-                    className="poster-line-top parallax-layer"
-                    data-parallax-anchor="top"
-                    data-parallax-y="0.02"
-                    data-parallax-mouse="-0.45"
-                  >
+                  <span className="poster-line-top">
                     <span className="poster-word">PORTO</span>
                   </span>
                   <span
@@ -142,23 +128,13 @@ export default function HomePage() {
                   >
                     {SITE_CONFIG.roleBadge}
                   </span>
-                  <span
-                    className="poster-word poster-line-bottom parallax-layer"
-                    data-parallax-anchor="top"
-                    data-parallax-y="0.05"
-                    data-parallax-mouse="-0.3"
-                  >
+                  <span className="poster-word poster-line-bottom">
                     FOLIO<span className="poster-dot">.</span>
                   </span>
                 </h1>
               </div>
 
-              <div
-                className="parallax-layer hero-entry-stagger hero-entry-3"
-                data-parallax-anchor="top"
-                data-parallax-y="0.06"
-                data-parallax-max="36"
-              >
+              <div className="hero-entry-stagger hero-entry-3">
                 <p className="hero-subtitle">{SITE_CONFIG.roleSubtitle}</p>
 
                 <div className="hero-tags">
@@ -171,8 +147,8 @@ export default function HomePage() {
 
                 <div className="hero-cta">
                   <a href="#projects" className="btn-primary">
-                    <span>View Projects</span>
-                    <span className="material-symbols-outlined">arrow_forward</span>
+                    <span>Lihat Proyek</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   </a>
                   <a
                     href={SITE_CONFIG.cvUrl}
@@ -180,8 +156,8 @@ export default function HomePage() {
                     id="cv-btn"
                     download={SITE_CONFIG.cvDownloadName}
                   >
-                    <span className="material-symbols-outlined">download</span>
-                    <span>Download CV</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">download</span>
+                    <span>Unduh CV</span>
                   </a>
                 </div>
 
@@ -192,10 +168,7 @@ export default function HomePage() {
                     </span>
                     <span>{SITE_CONFIG.name}</span>
                   </a>
-                  <a href="#about" className="hero-scroll-hint">
-                    <span className="scroll-hint-line" aria-hidden="true" />
-                    <span>Scroll Parallax</span>
-                  </a>
+                  <PortfolioIntro />
                 </div>
               </div>
             </div>
@@ -243,8 +216,8 @@ export default function HomePage() {
                     id="hero-img"
                     width={900}
                     height={1359}
-                    priority
-                    sizes="(max-width: 1024px) 320px, 410px"
+                    preload
+                    sizes="(max-width: 680px) min(70vw, 320px), (max-width: 1024px) 320px, 410px"
                   />
                 </div>
                 <div
@@ -254,10 +227,10 @@ export default function HomePage() {
                   data-parallax-mouse="-1.8"
                   data-parallax-max="64"
                 >
-                  <span className="hero-float-num">06+</span>
+                  <span className="hero-float-num">{String(PROJECTS.length).padStart(2, '0')}</span>
                   <div className="hero-float-text">
-                    <strong>ML &amp; DSS Works</strong>
-                    <span>Python · Next.js</span>
+                    <strong>Proyek Pilihan</strong>
+                    <span>Web · Data · AI</span>
                   </div>
                 </div>
               </div>
@@ -280,23 +253,25 @@ export default function HomePage() {
             data-parallax-x="-0.08"
             data-parallax-max="100"
           >
-            <div className="marquee-track">
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
-                (item, index) => (
-                  <div key={`top-ribbon-${item}-${index}`} style={{ display: 'contents' }}>
-                    <span>{item}</span>
-                    <span>✦</span>
-                  </div>
-                )
-              )}
+            <div className="marquee-velocity-shift" data-scroll-velocity="-24">
+              <div className="marquee-track">
+                {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
+                  (item, index) => (
+                    <div key={`top-ribbon-${item}-${index}`} style={{ display: 'contents' }}>
+                      <span>{item}</span>
+                      <span>✦</span>
+                    </div>
+                  )
+                )}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* BAND 02: ABOUT, EDUCATION, SOFTWARE SKILL & EXPERIENCE */}
-        <section className="band" id="about">
+        <section className="band" id="about" tabIndex={-1}>
           <span
             className="ghost-num parallax-layer"
             data-parallax-y="-0.16"
@@ -314,7 +289,7 @@ export default function HomePage() {
             {SITE_CONFIG.shortMark}
           </span>
 
-          <SectionStrip label="About" nextHref="#focus" nextLabel="Jump to Core Focus" />
+          <SectionStrip label="Tentang" nextHref="#focus" nextLabel="Ke Bagian Fokus" />
 
           <div className="container">
             <div className="about-grid">
@@ -322,6 +297,7 @@ export default function HomePage() {
                 <div className="about-portrait-wrap">
                   <div
                     className="about-portrait-ring parallax-layer"
+                    data-parallax-rot="22"
                     data-parallax-mouse="1.0"
                     aria-hidden="true"
                   />
@@ -345,6 +321,8 @@ export default function HomePage() {
                   </div>
                   <span
                     className="about-stamp-badge parallax-layer"
+                    data-parallax-y="-0.04"
+                    data-parallax-max="20"
                     data-parallax-mouse="-1.1"
                   >
                     02 · PROFILE
@@ -352,7 +330,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="work-together-box">
-                  <a href="#contact" className="qr-amber-holder" aria-label="Jump to Contact Form">
+                  <a href="#contact" className="qr-amber-holder" aria-label="Ke Formulir Kontak">
                     <div className="qr-white-box">
                       <ContactQrSvg />
                     </div>
@@ -360,7 +338,7 @@ export default function HomePage() {
                   </a>
 
                   <div className="work-together-info">
-                    <h3>Let&apos;s Work Together :</h3>
+                    <h3>Mari Berkolaborasi</h3>
                     <ul className="mini-contact-list">
                       <li>
                         <span className="mini-contact-icon">
@@ -391,7 +369,7 @@ export default function HomePage() {
                 <div className="profile-spec-card">
                   <div className="profile-spec-head">
                     <span className="profile-spec-dot" />
-                    <span>DOSSIER SNAPSHOT</span>
+                    <span>RINGKASAN PROFIL</span>
                   </div>
                   <dl className="profile-spec-list">
                     {PROFILE_SPECS.map((spec) => (
@@ -410,7 +388,7 @@ export default function HomePage() {
                     &ldquo;
                   </span>
                   <h2 className="hello-title">
-                    HELLO<span className="hello-dot">.</span>
+                    HALO<span className="hello-dot">.</span>
                   </h2>
                 </div>
 
@@ -422,7 +400,7 @@ export default function HomePage() {
 
                 <div className="about-subgrid">
                   <div>
-                    <h3 className="editorial-subheading">Education</h3>
+                    <h3 className="editorial-subheading">Pendidikan</h3>
                     <div className="education-list">
                       {EDUCATION_ITEMS.map((edu) => (
                         <div key={edu.title} className="education-item">
@@ -437,7 +415,7 @@ export default function HomePage() {
                   </div>
 
                   <div>
-                    <h3 className="editorial-subheading">Software Skill</h3>
+                    <h3 className="editorial-subheading">Perangkat &amp; Teknologi</h3>
                     <div className="software-grid">
                       {SOFTWARE_TILES.map((tool) => (
                         <div key={tool.name} className="software-tile" title={tool.subtitle}>
@@ -455,7 +433,7 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <h3 className="editorial-subheading">Working &amp; Org Experience</h3>
+                  <h3 className="editorial-subheading">Pengalaman &amp; Organisasi</h3>
                   <div className="exp-grid">
                     {EXPERIENCES.map((exp, index) => (
                       <div key={`${exp.date}-${exp.title}`} className="exp-card">
@@ -476,7 +454,7 @@ export default function HomePage() {
         </section>
 
         {/* BAND 03: TABLE OF CONTENT / CORE FOCUS & SKILLS */}
-        <section className="band" id="focus">
+        <section className="band" id="focus" tabIndex={-1}>
           <span
             className="ghost-num parallax-layer"
             data-parallax-y="-0.16"
@@ -495,9 +473,9 @@ export default function HomePage() {
           </span>
 
           <SectionStrip
-            label="Table Of Content"
+            label="Bidang Fokus"
             nextHref="#projects"
-            nextLabel="Jump to Selected Projects"
+            nextLabel="Ke Proyek Pilihan"
           />
 
           <div className="container">
@@ -508,22 +486,19 @@ export default function HomePage() {
                 data-parallax-max="90"
                 aria-hidden="true"
               >
-                &ldquo; TABLE OF CONTENT.
+                &ldquo; BIDANG FOKUS.
               </div>
               <h2 className="toc-title">
                 <span className="toc-quote" aria-hidden="true">
                   &ldquo;
                 </span>
-                <span>TABLE</span>
+                <span>BIDANG</span>
                 <span
                   className="toc-of-badge parallax-layer"
                   data-parallax-rot="6"
                   data-base-rotate="-4"
                 >
-                  OF
-                </span>
-                <span>
-                  CONTENT<span className="poster-dot">.</span>
+                  FOKUS<span className="poster-dot">.</span>
                 </span>
               </h2>
             </div>
@@ -541,7 +516,7 @@ export default function HomePage() {
                       <span className="focus-card-index">0{index + 1}</span>
                       <FocusCardIcon iconKey={card.iconKey} />
                       <span className="focus-card-action">
-                        <span>Explore</span>
+                        <span>Lihat Proyek</span>
                         <span className="material-symbols-outlined">north_east</span>
                       </span>
                     </div>
@@ -557,7 +532,7 @@ export default function HomePage() {
             <div className="skills-wrapper" id="skills">
               <div className="skill-category">
                 <div className="skill-category-head">
-                  <h3>Hard Skills</h3>
+                  <h3>Keahlian Teknis</h3>
                   <span className="skill-count-badge">{HARD_SKILLS.length} Core</span>
                 </div>
                 <div className="skill-list">
@@ -574,7 +549,7 @@ export default function HomePage() {
 
               <div className="skill-category">
                 <div className="skill-category-head">
-                  <h3>Soft Skills</h3>
+                  <h3>Keahlian Interpersonal</h3>
                   <span className="skill-count-badge">{SOFT_SKILLS.length} Traits</span>
                 </div>
                 <div className="skill-list">
@@ -592,23 +567,27 @@ export default function HomePage() {
 
             <div className="marquee-stack">
               <div className="marquee-wrap">
-                <div className="marquee-track">
-                  {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
-                    <div key={`${item}-${index}`} style={{ display: 'contents' }}>
-                      <span>{item}</span>
-                      <span>•</span>
-                    </div>
-                  ))}
+                <div className="marquee-velocity-shift" data-scroll-velocity="-28">
+                  <div className="marquee-track">
+                    {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
+                      <div key={`${item}-${index}`} style={{ display: 'contents' }}>
+                        <span>{item}</span>
+                        <span>•</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
               <div className="marquee-wrap marquee-wrap-outline">
-                <div className="marquee-track marquee-track-reverse">
-                  {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
-                    <div key={`rev-${item}-${index}`} style={{ display: 'contents' }}>
-                      <span>{item}</span>
-                      <span>{'//'}</span>
-                    </div>
-                  ))}
+                <div className="marquee-velocity-shift" data-scroll-velocity="28">
+                  <div className="marquee-track marquee-track-reverse">
+                    {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, index) => (
+                      <div key={`rev-${item}-${index}`} style={{ display: 'contents' }}>
+                        <span>{item}</span>
+                        <span>{'//'}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -616,7 +595,7 @@ export default function HomePage() {
         </section>
 
         {/* BAND 04: SELECTED PROJECTS */}
-        <section className="band" id="projects">
+        <section className="band" id="projects" tabIndex={-1}>
           <span
             className="ghost-num parallax-layer"
             data-parallax-y="-0.16"
@@ -635,19 +614,19 @@ export default function HomePage() {
           </span>
 
           <SectionStrip
-            label="Selected Projects"
+            label="Proyek Pilihan"
             nextHref="#certificates"
-            nextLabel="Jump to Certifications"
+            nextLabel="Ke Bagian Sertifikat"
           />
 
           <div className="container">
             <div className="section-headline-row">
               <h2 className="editorial-section-title">
-                SELECTED <span className="editorial-highlight-pill">PROJECTS.</span>
+                PROYEK <span className="editorial-highlight-pill">PILIHAN.</span>
               </h2>
               <Link href="/projects" className="btn-secondary">
-                <span>All Technical Details</span>
-                <span className="material-symbols-outlined">arrow_forward</span>
+                <span>Lihat Semua Studi Kasus</span>
+                <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
               </Link>
             </div>
 
@@ -656,7 +635,7 @@ export default function HomePage() {
         </section>
 
         {/* BAND 05: VERIFIED CERTIFICATIONS */}
-        <section className="band" id="certificates">
+        <section className="band" id="certificates" tabIndex={-1}>
           <span
             className="ghost-num parallax-layer"
             data-parallax-y="-0.16"
@@ -675,19 +654,19 @@ export default function HomePage() {
           </span>
 
           <SectionStrip
-            label="Certifications & Credentials"
+            label="Sertifikat"
             nextHref="#contact"
-            nextLabel="Jump to Contact"
+            nextLabel="Ke Bagian Kontak"
           />
 
           <div className="container">
             <div className="section-headline-row">
               <div>
                 <h2 className="editorial-section-title">
-                  VERIFIED <span className="editorial-highlight-pill">CERTIFICATES.</span>
+                  SERTIFIKAT <span className="editorial-highlight-pill">KOMPETENSI.</span>
                 </h2>
                 <p className="certs-sublead">
-                  10 sertifikat kompetensi resmi bidang Data Science, Machine Learning, Python, dan
+                  {CERTIFICATES.length} sertifikat kompetensi resmi bidang Data Science, Machine Learning, Python, dan
                   Software Engineering dari Dicoding Indonesia &amp; Coding Camp by DBS Foundation.
                 </p>
               </div>
@@ -695,7 +674,7 @@ export default function HomePage() {
                 <span className="material-symbols-outlined" aria-hidden="true">
                   workspace_premium
                 </span>
-                <span>10 Verified PDFs</span>
+                <span>{CERTIFICATES.length} PDF Sertifikat</span>
               </div>
             </div>
 
@@ -704,7 +683,7 @@ export default function HomePage() {
         </section>
 
         {/* BAND 06: CONTACT */}
-        <section className="band" id="contact">
+        <section className="band" id="contact" tabIndex={-1}>
           <span
             className="ghost-num parallax-layer"
             data-parallax-y="-0.16"
@@ -722,14 +701,14 @@ export default function HomePage() {
             {SITE_CONFIG.shortMark}
           </span>
 
-          <SectionStrip label="Contact" nextHref="#home" nextLabel="Back to Top" />
+          <SectionStrip label="Kontak" nextHref="#home" nextLabel="Kembali ke Atas" />
 
           <div className="container">
             <div className="contact-inner">
-              <div>
+              <div className="contact-intro">
                 <h2 className="editorial-section-title">
-                  LET&apos;S WORK <br />
-                  <span className="editorial-highlight-pill">TOGETHER.</span>
+                  MARI <br />
+                  <span className="editorial-highlight-pill">KOLABORASI.</span>
                 </h2>
                 <p className="contact-sub">{SITE_CONFIG.contactSubtitle}</p>
 

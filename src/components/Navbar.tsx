@@ -1,26 +1,19 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { SECTION_CHAPTERS } from '@/data/portfolio';
 import { getActiveHomeSectionId } from '@/lib/scroll-spy';
 
 interface NavbarProps {
   variant?: 'home' | 'projects';
 }
 
-const HOME_NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'focus', label: 'Focus' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
-] as const;
-
 export default function Navbar({ variant = 'home' }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let ticking = false;
@@ -43,13 +36,7 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
     };
 
     const handleResize = () => {
-      if (window.innerWidth > 1024) {
-        setMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (window.innerWidth > 720) {
         setMenuOpen(false);
       }
     };
@@ -57,54 +44,37 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
     updateOnScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
-    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [variant]);
 
-  const handleAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-    setMenuOpen(false);
-
-    if (variant !== 'home') return;
-
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-
-    event.preventDefault();
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-  };
-
   return (
-    <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
+    <nav
+      className={`navbar${scrolled ? ' scrolled' : ''}`}
+      id="navbar"
+      aria-label="Navigasi utama"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && menuOpen) {
+          setMenuOpen(false);
+          menuToggleRef.current?.focus();
+        }
+      }}
+    >
       <div className="navbar-inner">
-        <Link
-          href={variant === 'home' ? '#home' : '/#home'}
-          className="nav-brand"
-          aria-label="Rafli Maulana home"
-          onClick={(event) => handleAnchorClick(event, 'home')}
-        >
-          <span className="brand-dots" aria-hidden="true">
-            <span className="brand-dot-dark" />
-            <span className="brand-dot-amber" />
-          </span>
-          <span className="brand-wordmark">RAFLI.M</span>
-        </Link>
-
         <ul className={`nav-links${menuOpen ? ' open' : ''}`} id="nav-links">
           {variant === 'home' ? (
             <>
-              {HOME_NAV_ITEMS.map((item) => (
+              {SECTION_CHAPTERS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
                     className={`nav-link${activeSection === item.id ? ' active' : ''}`}
                     data-section={item.id}
-                    onClick={(event) => handleAnchorClick(event, item.id)}
+                    aria-current={activeSection === item.id ? 'location' : undefined}
+                    onClick={() => setMenuOpen(false)}
                   >
                     {item.label}
                   </a>
@@ -115,9 +85,9 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
                   href="#contact"
                   className="btn-hire"
                   id="hire-btn"
-                  onClick={(event) => handleAnchorClick(event, 'contact')}
+                  onClick={() => setMenuOpen(false)}
                 >
-                  Hire Me
+                  Ajak Kerja Sama
                 </a>
               </li>
             </>
@@ -125,12 +95,12 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
             <>
               <li>
                 <Link href="/#home" className="nav-link" onClick={() => setMenuOpen(false)}>
-                  Home
+                  Beranda
                 </Link>
               </li>
               <li>
                 <Link href="/#about" className="nav-link" onClick={() => setMenuOpen(false)}>
-                  About
+                  Tentang
                 </Link>
               </li>
               <li>
@@ -139,17 +109,17 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
                   className="nav-link active"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Projects
+                  Proyek
                 </Link>
               </li>
               <li>
                 <Link href="/#certificates" className="nav-link" onClick={() => setMenuOpen(false)}>
-                  Certificates
+                  Sertifikat
                 </Link>
               </li>
               <li>
                 <Link href="/#contact" className="nav-link" onClick={() => setMenuOpen(false)}>
-                  Contact
+                  Kontak
                 </Link>
               </li>
               <li className="nav-hire-item">
@@ -159,7 +129,7 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
                   id="hire-btn"
                   onClick={() => setMenuOpen(false)}
                 >
-                  Hire Me
+                  Ajak Kerja Sama
                 </Link>
               </li>
             </>
@@ -167,10 +137,11 @@ export default function Navbar({ variant = 'home' }: NavbarProps) {
         </ul>
 
         <button
+          ref={menuToggleRef}
           className={`hamburger${menuOpen ? ' is-open' : ''}`}
           id="hamburger"
           type="button"
-          aria-label="Toggle menu"
+          aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
           aria-controls="nav-links"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}

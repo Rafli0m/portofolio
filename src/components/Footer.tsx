@@ -29,17 +29,17 @@ export default function Footer({ variant = 'home' }: FooterProps) {
               ))}
               <li>
                 <a href="#home" className="footer-top-link">
-                  Top ↑
+                  Ke Atas ↑
                 </a>
               </li>
             </>
           ) : (
             <>
               <li>
-                <Link href="/#projects">Projects</Link>
+                <Link href="/#projects">Proyek</Link>
               </li>
               <li>
-                <Link href="/#contact">Contact</Link>
+                <Link href="/#contact">Kontak</Link>
               </li>
             </>
           )}

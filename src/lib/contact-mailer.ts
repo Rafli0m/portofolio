@@ -1,19 +1,13 @@
 import nodemailer from 'nodemailer';
 import { SITE_CONFIG } from '@/data/portfolio';
 import type { ContactAnalysis, ContactPayload } from '@/lib/contact-analyzer';
+import { escapeHtml } from '@/lib/escape-html';
 
 export interface EmailDeliveryResult {
   mode: 'smtp' | 'resend' | 'log';
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
+export class ContactTransportUnavailable extends Error {}
 
 function formatCategory(category: string): string {
   const normalized = category.replaceAll('_', ' ');
@@ -23,6 +17,7 @@ function formatCategory(category: string): string {
 function buildContactEmailHtml(payload: ContactPayload, analysis: ContactAnalysis): string {
   const safeName = escapeHtml(payload.name);
   const safeEmail = escapeHtml(payload.email);
+  const emailLink = encodeURIComponent(payload.email).replace('%40', '@');
   const safeSubject = escapeHtml(payload.subject?.trim() || '(Tidak ada subjek)');
   const safeCategory = escapeHtml(formatCategory(analysis.category));
   const safeMessage = escapeHtml(payload.message);
@@ -91,7 +86,7 @@ function buildContactEmailHtml(payload: ContactPayload, analysis: ContactAnalysi
       <span class="label">Nama Pengirim:</span> ${safeName}
     </div>
     <div class="detail-row">
-      <span class="label">Email:</span> <a href="mailto:${safeEmail}">${safeEmail}</a>
+      <span class="label">Email:</span> <a href="mailto:${emailLink}">${safeEmail}</a>
     </div>
     <div class="detail-row">
       <span class="label">Subjek:</span> ${safeSubject}
@@ -125,8 +120,16 @@ export async function sendContactNotification(
   analysis: ContactAnalysis
 ): Promise<EmailDeliveryResult> {
   const recipient = process.env.CONTACT_EMAIL_TO || SITE_CONFIG.email;
-  const mailSubject = `Ada Pesan Portofolio Baru dari ${payload.name}`;
+  const mailSubject = `Ada Pesan Portofolio Baru dari ${payload.name.replace(/\s+/g, ' ')}`;
   const html = buildContactEmailHtml(payload, analysis);
+  const text = [
+    `Nama: ${payload.name}`,
+    `Email: ${payload.email}`,
+    `Subjek: ${payload.subject ?? '(Tidak ada subjek)'}`,
+    `Kategori: ${formatCategory(analysis.category)} (prioritas ${analysis.priority}/5)`,
+    '',
+    payload.message,
+  ].join('\n');
 
   const smtpHost = process.env.SMTP_HOST?.trim();
   if (smtpHost) {
@@ -139,6 +142,9 @@ export async function sendContactNotification(
       host: smtpHost,
       port: Number.isNaN(port) ? 587 : port,
       secure,
+      connectionTimeout: 5_000,
+      greetingTimeout: 5_000,
+      socketTimeout: 10_000,
       ...(user && pass ? { auth: { user, pass } } : {}),
     });
 
@@ -148,6 +154,7 @@ export async function sendContactNotification(
       replyTo: payload.email,
       subject: mailSubject,
       html,
+      text,
     });
 
     return { mode: 'smtp' };
@@ -157,6 +164,7 @@ export async function sendContactNotification(
   if (resendApiKey) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
+      signal: AbortSignal.timeout(10_000),
       headers: {
         Authorization: `Bearer ${resendApiKey}`,
         'Content-Type': 'application/json',
@@ -167,28 +175,23 @@ export async function sendContactNotification(
         reply_to: payload.email,
         subject: mailSubject,
         html,
+        text,
       }),
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`Resend API error (${response.status}): ${errorText}`);
+      await response.body?.cancel().catch(() => undefined);
+      throw new Error(`Resend delivery failed (${response.status}).`);
     }
 
     return { mode: 'resend' };
   }
 
   if (process.env.NODE_ENV === 'production') {
-    throw new Error('Contact email transport is not configured (set SMTP_HOST or RESEND_API_KEY).');
+    throw new ContactTransportUnavailable('No email transport is configured.');
   }
 
-  console.info('[contact-preview]', {
-    to: recipient,
-    replyTo: payload.email,
-    subject: mailSubject,
-    analysis,
-    message: payload.message,
-  });
+  console.info('[contact] development delivery simulated');
 
   return { mode: 'log' };
 }

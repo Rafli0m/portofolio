@@ -32,16 +32,8 @@ export default function SectionRail() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const jumpTo = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    const target = document.getElementById(id);
-    if (!target) return;
-    event.preventDefault();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-  };
-
   return (
-    <aside className="section-rail" aria-label="Section progress navigation">
+    <nav className="section-rail" aria-label="Navigasi bagian portofolio">
       <div className="section-rail-line" aria-hidden="true">
         <div className="section-rail-progress" />
       </div>
@@ -51,9 +43,8 @@ export default function SectionRail() {
           <a
             key={chapter.id}
             href={`#${chapter.id}`}
-            onClick={(event) => jumpTo(event, chapter.id)}
             className={`section-rail-item${isActive ? ' is-active' : ''}`}
-            aria-label={`Jump to ${chapter.code} ${chapter.label}`}
+            aria-label={`Ke bagian ${chapter.label}`}
             aria-current={isActive ? 'location' : undefined}
           >
             <span className="section-rail-dot" />
@@ -63,6 +54,6 @@ export default function SectionRail() {
           </a>
         );
       })}
-    </aside>
+    </nav>
   );
 }

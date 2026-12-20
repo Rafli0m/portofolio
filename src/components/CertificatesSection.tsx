@@ -1,19 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { CERTIFICATES, type CertificateCategory, type CertificateItem } from '@/data/portfolio';
+import ModalDialog from '@/components/ModalDialog';
 
 type CertFilterKey = 'all' | CertificateCategory;
 
 const CERT_FILTERS: { key: CertFilterKey; label: string }[] = [
-  { key: 'all', label: 'All Credentials' },
+  { key: 'all', label: 'Semua Sertifikat' },
   { key: 'ml', label: 'ML & Data Science' },
   { key: 'data', label: 'Data & Python' },
-  { key: 'engineering', label: 'Software & Core' },
+  { key: 'engineering', label: 'Pengembangan Software' },
 ];
-
-const CURATED_SLIDE_LIMIT = 4;
 
 interface CascadePose {
   baseRot: number;
@@ -35,76 +34,35 @@ const CASCADE_POSES: CascadePose[] = [
 
 export default function CertificatesSection() {
   const [activeFilter, setActiveFilter] = useState<CertFilterKey>('all');
-  const [showAll, setShowAll] = useState(false);
   const [activePreviewCert, setActivePreviewCert] = useState<CertificateItem>(CERTIFICATES[0]);
   const [modalCert, setModalCert] = useState<CertificateItem | null>(null);
-
-  useEffect(() => {
-    if (!modalCert) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setModalCert(null);
-      }
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [modalCert]);
 
   const countFor = (key: CertFilterKey) =>
     key === 'all' ? CERTIFICATES.length : CERTIFICATES.filter((c) => c.category === key).length;
 
   const isAll = activeFilter === 'all';
-  const filteredPool = isAll
+  const visibleSlides = isAll
     ? CERTIFICATES
     : CERTIFICATES.filter((item) => item.category === activeFilter);
 
-  const visibleSlides =
-    isAll && !showAll ? filteredPool.slice(0, CURATED_SLIDE_LIMIT) : filteredPool;
-  const hiddenSlides = isAll && !showAll ? filteredPool.slice(CURATED_SLIDE_LIMIT) : [];
-
   const handleFilterChange = (key: CertFilterKey) => {
     setActiveFilter(key);
-    if (key !== 'all') {
-      setShowAll(false);
-    }
     const nextPool = key === 'all' ? CERTIFICATES : CERTIFICATES.filter((c) => c.category === key);
     if (nextPool[0]) {
       setActivePreviewCert(nextPool[0]);
     }
   };
 
-  const handleToggleAll = () => {
-    if (showAll) {
-      setShowAll(false);
-      const section = document.getElementById('certificates');
-      if (section) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }
-      return;
-    }
-    setShowAll(true);
-  };
-
   return (
     <div className="certs-showcase">
-      <div className="project-filter-bar" role="tablist" aria-label="Filter certificates by focus">
+      <div className="project-filter-bar" role="group" aria-label="Filter sertifikat berdasarkan kategori">
         {CERT_FILTERS.map((option) => {
           const active = activeFilter === option.key;
           return (
             <button
               key={option.key}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               className={`filter-pill${active ? ' is-active' : ''}`}
               onClick={() => handleFilterChange(option.key)}
             >
@@ -116,7 +74,7 @@ export default function CertificatesSection() {
       </div>
 
       <div className="certs-cascade-layout">
-        {/* LEFT STICKY INSPECTOR & ARCHIVE VAULT CONTROLLER */}
+        {/* LEFT STICKY INSPECTOR & QUICK CREDENTIAL DIRECTORY */}
         <aside className="certs-sidebar">
           <div className="certs-inspector-card">
             <div className="certs-inspector-top">
@@ -124,7 +82,7 @@ export default function CertificatesSection() {
               <span className="cert-id-chip">ID: {activePreviewCert.credentialId}</span>
             </div>
 
-            <div className="certs-inspector-num">{activePreviewCert.number} / 10</div>
+            <div className="certs-inspector-num">{activePreviewCert.number} / {CERTIFICATES.length}</div>
             <h3 className="certs-inspector-title">{activePreviewCert.title}</h3>
             <p className="certs-inspector-meta">
               {activePreviewCert.issuer} · {activePreviewCert.issuedDate} — {activePreviewCert.validUntil}
@@ -135,10 +93,13 @@ export default function CertificatesSection() {
               <button
                 type="button"
                 className="btn-project"
-                onClick={() => setModalCert(activePreviewCert)}
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  setModalCert(activePreviewCert);
+                }}
               >
-                <span>Inspect</span>
-                <span className="material-symbols-outlined">visibility</span>
+                <span>Lihat Sertifikat</span>
+                <span className="material-symbols-outlined" aria-hidden="true">visibility</span>
               </button>
               <a
                 href={activePreviewCert.verifyUrl}
@@ -146,82 +107,58 @@ export default function CertificatesSection() {
                 rel="noopener noreferrer"
                 className="btn-code"
               >
-                <span>Verify</span>
-                <span className="material-symbols-outlined">verified</span>
+                <span>Verifikasi</span>
+                <span className="material-symbols-outlined" aria-hidden="true">verified</span>
               </a>
               <a
                 href={activePreviewCert.pdfUrl}
                 download
                 className="cert-pdf-link"
-                aria-label={`Download PDF ${activePreviewCert.title}`}
+                aria-label={`Unduh PDF ${activePreviewCert.title}`}
               >
-                <span className="material-symbols-outlined">download</span>
+                <span className="material-symbols-outlined" aria-hidden="true">download</span>
                 <span>PDF</span>
               </a>
             </div>
           </div>
 
-          {isAll && (
-            <div className="certs-vault-panel">
-              <div className="archive-deck-eyebrow">
-                <span className="archive-deck-dot" />
-                <span>
-                  {showAll
-                    ? `All ${CERTIFICATES.length} Credentials Expanded`
-                    : `+0${hiddenSlides.length} More Credentials in Deck`}
-                </span>
-              </div>
-
-              {!showAll && (
-                <div className="certs-vault-chips">
-                  {hiddenSlides.map((item) => {
-                    const chipSelected = item.id === activePreviewCert.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={`archive-teaser-chip is-clickable${chipSelected ? ' is-selected-chip' : ''}`}
-                        onClick={() => setActivePreviewCert(item)}
-                      >
-                        <strong>{item.number}</strong>
-                        <span>{item.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              <button
-                type="button"
-                className="btn-archive-toggle certs-vault-toggle"
-                aria-expanded={showAll}
-                onClick={handleToggleAll}
-              >
-                <span>
-                  {showAll
-                    ? 'Show Curated Deck (Top 04)'
-                    : `View All ${CERTIFICATES.length} Certificates (+0${hiddenSlides.length})`}
-                </span>
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  {showAll ? 'expand_less' : 'layers'}
-                </span>
-              </button>
+          <div className="certs-vault-panel">
+            <div className="archive-deck-eyebrow">
+              <span className="archive-deck-dot" />
+              <span>{visibleSlides.length} Sertifikat</span>
             </div>
-          )}
+
+            <div className="certs-vault-chips">
+              {visibleSlides.map((item) => {
+                const chipSelected = item.id === activePreviewCert.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`archive-teaser-chip is-clickable${chipSelected ? ' is-selected-chip' : ''}`}
+                    aria-pressed={chipSelected}
+                    onClick={() => setActivePreviewCert(item)}
+                  >
+                    <strong>{item.number}</strong>
+                    <span>{item.title}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </aside>
 
-        {/* RIGHT CASCADING 3D TILTED PARALLAX SLIDE DECK */}
-        <div className="certs-cascade-stage" aria-label="Parallax credential slide deck">
+        {/* RIGHT CASCADING 3D TILTED PARALLAX SLIDE DECK (ALL VISIBLE) */}
+        <div className="certs-cascade-stage" role="group" aria-label="Galeri sertifikat">
           {visibleSlides.map((cert, index) => {
             const pose = CASCADE_POSES[index % CASCADE_POSES.length];
             const isDark = index % 2 === 0;
             const isSelected = cert.id === activePreviewCert.id;
-            const isExtraItem = isAll && showAll && index >= CURATED_SLIDE_LIMIT;
 
             return (
               <div
                 key={cert.id}
-                className={`parallax-layer cert-cascade-slot ${pose.shiftClass}${isSelected ? ' is-selected' : ''}${isExtraItem ? ' is-cascade-in' : ''}`}
+                className={`parallax-layer cert-cascade-slot ${pose.shiftClass}${isSelected ? ' is-selected' : ''}`}
                 data-parallax-x={pose.speedX}
                 data-parallax-y={pose.speedY}
                 data-parallax-rot={pose.rotParallax}
@@ -237,8 +174,9 @@ export default function CertificatesSection() {
                     type="button"
                     className="cert-slide-trigger"
                     aria-pressed={isSelected}
-                    onClick={() => {
+                    onClick={(event) => {
                       if (isSelected) {
+                        event.currentTarget.focus({ preventScroll: true });
                         setModalCert(cert);
                       } else {
                         setActivePreviewCert(cert);
@@ -246,8 +184,8 @@ export default function CertificatesSection() {
                     }}
                     aria-label={
                       isSelected
-                        ? `Open full preview of ${cert.title}`
-                        : `Select certificate ${cert.title}`
+                        ? `Buka pratinjau ${cert.title}`
+                        : `Pilih sertifikat ${cert.title}`
                     }
                   >
                     <div className="cert-slide-topbar">
@@ -266,16 +204,16 @@ export default function CertificatesSection() {
                         <h3 className="cert-slide-title">{cert.title}</h3>
                         <div className="cert-slide-metrics">
                           <div>
-                            <span>ISSUED</span>
+                            <span>TERBIT</span>
                             <strong>{cert.issuedDate}</strong>
                           </div>
                           <div>
-                            <span>VALID</span>
+                            <span>BERLAKU HINGGA</span>
                             <strong>{cert.validUntil}</strong>
                           </div>
                         </div>
                         <span className="cert-slide-cta">
-                          <span>{isSelected ? 'Selected · Click to Zoom' : 'Select Credential'}</span>
+                          <span>{isSelected ? 'Buka Pratinjau' : 'Pilih Sertifikat'}</span>
                           <span className="material-symbols-outlined" aria-hidden="true">
                             {isSelected ? 'zoom_in' : 'north_east'}
                           </span>
@@ -288,6 +226,7 @@ export default function CertificatesSection() {
                           alt={cert.title}
                           width={1280}
                           height={905}
+                          decoding="async"
                           sizes="(max-width: 720px) 88vw, 320px"
                         />
                       </div>
@@ -301,14 +240,8 @@ export default function CertificatesSection() {
       </div>
 
       {modalCert && (
-        <div
-          className="cert-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-modal-title"
-          onClick={() => setModalCert(null)}
-        >
-          <div className="cert-modal-dialog" onClick={(event) => event.stopPropagation()}>
+        <ModalDialog labelledBy="cert-modal-title" onClose={() => setModalCert(null)}>
+          <div className="cert-modal-dialog">
             <div className="cert-modal-header">
               <div className="cert-meta-row">
                 <span className="cert-category-pill">{modalCert.categoryLabel}</span>
@@ -317,10 +250,11 @@ export default function CertificatesSection() {
               <button
                 type="button"
                 className="cert-modal-close"
-                aria-label="Close certificate preview"
+                data-dialog-focus
+                aria-label="Tutup pratinjau sertifikat"
                 onClick={() => setModalCert(null)}
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             </div>
 
@@ -337,7 +271,7 @@ export default function CertificatesSection() {
             <div className="cert-modal-info">
               <h3 id="cert-modal-title">{modalCert.title}</h3>
               <p className="cert-issuer-line">
-                {modalCert.issuer} · Issued {modalCert.issuedDate} · Valid until{' '}
+                {modalCert.issuer} · Terbit {modalCert.issuedDate} · Berlaku hingga{' '}
                 {modalCert.validUntil}
               </p>
               <p className="cert-spotlight-summary">{modalCert.summary}</p>
@@ -348,17 +282,17 @@ export default function CertificatesSection() {
                   rel="noopener noreferrer"
                   className="btn-project"
                 >
-                  <span>Verify at Dicoding</span>
-                  <span className="material-symbols-outlined">verified</span>
+                  <span>Verifikasi di Dicoding</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">verified</span>
                 </a>
                 <a href={modalCert.pdfUrl} download className="btn-code">
-                  <span>Download Certificate PDF</span>
-                  <span className="material-symbols-outlined">download</span>
+                  <span>Unduh PDF Sertifikat</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">download</span>
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </ModalDialog>
       )}
     </div>
   );

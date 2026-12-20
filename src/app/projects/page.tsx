@@ -1,17 +1,36 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import ProjectLinks from '@/components/ProjectLinks';
+import ProjectPreview from '@/components/ProjectPreview';
 import SectionStrip from '@/components/SectionStrip';
-import { PROJECTS, SITE_CONFIG } from '@/data/portfolio';
+import { SITE_CONFIG } from '@/data/portfolio';
+import { PROJECTS } from '@/data/projects';
+
+const title = 'Studi Kasus Proyek — Rafli Maulana';
+const description =
+  'Studi kasus proyek Rafli Maulana di bidang aplikasi web dan mobile, analisis data, machine learning, dan otomasi.';
 
 export const metadata: Metadata = {
-  title: 'Project Details — Rafli Maulana',
-  description:
-    'Detail teknis project Rafli Maulana di bidang Data Science, Machine Learning, Sistem Pakar, Decision Support System, Python, dan Next.js.',
+  title,
+  description,
   alternates: {
     canonical: '/projects',
+  },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    url: '/projects',
+    locale: 'id_ID',
+    images: [{ url: '/assets/projects/screenshots/aldera-tech.jpg', alt: 'Beranda Aldera Tech' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/assets/projects/screenshots/aldera-tech.jpg'],
   },
 };
 
@@ -21,7 +40,7 @@ export default function ProjectsPage() {
       <div className="page-ambient-grid" aria-hidden="true" />
       <Navbar variant="projects" />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="band">
           <span
             className="ghost-num parallax-layer"
@@ -44,42 +63,37 @@ export default function ProjectsPage() {
 
           <div className="container">
             <div className="detail-hero-grid">
-              <div
-                className="parallax-layer hero-entry-stagger hero-entry-1"
-                data-parallax-anchor="top"
-                data-parallax-y="0.04"
-                data-parallax-max="32"
-              >
+              <div className="hero-entry-stagger hero-entry-1">
                 <Link href="/#projects" className="detail-back">
-                  <span className="material-symbols-outlined">arrow_back</span>
-                  Back to Projects
+                  <span className="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+                  Kembali ke Proyek
                 </Link>
                 <h1 className="detail-title">
-                  Selected Work,{' '}
-                  <span className="editorial-highlight-pill">Built for Real Use.</span>
+                  <span className="editorial-highlight-pill">Studi Kasus</span>{' '}
+                  Proyek Pilihan
                 </h1>
                 <p className="detail-lead">
-                  Ringkasan teknis project pilihan yang menonjolkan Python, analisis data, sistem
-                  pakar, machine learning, dan integrasi web modern berbasis Next.js.
+                  Telusuri hasil dan teknologi di balik aplikasi web, produk mobile,
+                  otomasi, dan proyek machine learning pilihan.
                 </p>
                 <div className="detail-actions">
                   <Link href="/#contact" className="btn-primary">
-                    <span>Start a Project</span>
-                    <span className="material-symbols-outlined">arrow_forward</span>
+                    <span>Diskusikan Proyek</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                   </Link>
                   <Link href="/#focus" className="btn-secondary">
-                    <span className="material-symbols-outlined">developer_mode</span>
-                    <span>View Skills</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">developer_mode</span>
+                    <span>Lihat Keahlian</span>
                   </Link>
                 </div>
               </div>
 
-              <aside className="detail-summary-panel" aria-label="Project summary">
+              <aside className="detail-summary-panel" aria-label="Ringkasan proyek">
                 {[
-                  { value: '06', label: 'Selected Projects', depth: '-0.05', mouse: '-0.9' },
-                  { value: '02', label: 'Primary Stacks', depth: '0.05', mouse: '0.9' },
-                  { value: 'Python', label: 'Data & ML Layer', depth: '-0.03', mouse: '-0.6' },
-                  { value: 'Next.js', label: 'Web App & API', depth: '0.06', mouse: '1.1' },
+                  { value: String(PROJECTS.length).padStart(2, '0'), label: 'Proyek Pilihan', depth: '-0.05', mouse: '-0.9' },
+                  { value: String(new Set(PROJECTS.map(({ category }) => category)).size).padStart(2, '0'), label: 'Kategori Proyek', depth: '0.05', mouse: '0.9' },
+                  { value: 'Python', label: 'Analisis Data & ML', depth: '-0.03', mouse: '-0.6' },
+                  { value: 'Web & Mobile', label: 'Pengembangan Aplikasi', depth: '0.06', mouse: '1.1' },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -119,13 +133,13 @@ export default function ProjectsPage() {
           </span>
 
           <SectionStrip
-            label="Project Index & Case Studies"
+            label="Indeks & Studi Kasus"
             nextHref="/#contact"
-            nextLabel="Go to Contact"
+            nextLabel="Ke Bagian Kontak"
           />
 
           <div className="container">
-            <nav className="project-index" aria-label="Project navigation">
+            <nav className="project-index" aria-label="Indeks proyek">
               {PROJECTS.map((project) => (
                 <a key={project.id} href={`#${project.id}`}>
                   <span>{project.number}</span>
@@ -145,6 +159,7 @@ export default function ProjectsPage() {
                   <article
                     className={`project-detail-card${index % 2 === 1 ? ' is-reversed' : ''}`}
                     id={project.id}
+                    tabIndex={-1}
                   >
                     <div className="project-detail-media">
                       <span className="project-detail-number">{project.number}</span>
@@ -153,11 +168,8 @@ export default function ProjectsPage() {
                         data-parallax-y={index % 2 === 0 ? '0.065' : '-0.065'}
                         data-parallax-max="24"
                       >
-                        <Image
-                          src={project.image}
-                          alt={project.alt}
-                          width={1024}
-                          height={1024}
+                        <ProjectPreview
+                          project={project}
                           sizes="(max-width: 1024px) 100vw, 43vw"
                         />
                       </div>
@@ -172,15 +184,19 @@ export default function ProjectsPage() {
                       </div>
                       <h2>{project.title}</h2>
                       <p>{project.summary}</p>
-                      <p>{project.integration}</p>
+                      <p><strong>Hasil</strong> · {project.outcome}</p>
+                      <p>
+                        <strong>{project.integration.status === 'implemented' ? 'Integrasi tersedia' : 'Rencana integrasi'}</strong>
+                        {' · '}{project.integration.description}
+                      </p>
 
                       <dl className="project-meta">
                         <div>
-                          <dt>Role</dt>
+                          <dt>Peran</dt>
                           <dd>{project.role}</dd>
                         </div>
                         <div>
-                          <dt>Focus</dt>
+                          <dt>Fokus</dt>
                           <dd>{project.focus}</dd>
                         </div>
                         <div>
@@ -202,20 +218,10 @@ export default function ProjectsPage() {
 
                       <div className="project-detail-actions">
                         <Link href="/#contact" className="btn-project">
-                          Discuss Project
-                          <span className="material-symbols-outlined">arrow_forward</span>
+                          Diskusikan Proyek
+                          <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                         </Link>
-                        {project.github && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn-code"
-                          >
-                            View Code
-                            <span className="material-symbols-outlined">open_in_new</span>
-                          </a>
-                        )}
+                        <ProjectLinks project={project} />
                       </div>
                     </div>
                   </article>

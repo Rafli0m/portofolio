@@ -1,0 +1,113 @@
+/* REVEAL ANIMATION (COMPOSITOR-ONLY opacity/translate SO PARALLAX transform NEVER COLLIDES & ZERO RE-RASTERIZATION) */
+.reveal {
+  opacity: 0;
+  translate: 0 30px;
+  transition:
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    translate 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal='headline'] {
+  translate: 0 38px;
+  transition:
+    opacity 0.76s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    translate 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal='from-left'] {
+  translate: -26px 20px;
+}
+
+.reveal[data-reveal='from-right'] {
+  translate: 26px 20px;
+}
+
+.reveal[data-reveal='pop'] {
+  translate: 0 32px;
+  transition:
+    opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    translate 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
+
+/* Architectural section strip rule-draw entrance */
+.section-strip.reveal {
+  opacity: 1;
+  translate: none;
+}
+
+.section-strip.reveal .section-strip-title {
+  opacity: 0;
+  translate: -18px 0;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.66s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-strip.reveal .section-strip-line {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.88s cubic-bezier(0.16, 1, 0.3, 1) 70ms;
+}
+
+.section-strip.reveal .circle-arrow-btn {
+  opacity: 0;
+  scale: 0.66;
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 220ms,
+    scale 0.58s cubic-bezier(0.34, 1.4, 0.64, 1) 220ms,
+    transform 0.25s ease 0ms,
+    background-color 0.25s ease 0ms,
+    color 0.25s ease 0ms;
+}
+
+.section-strip.reveal.visible .section-strip-title {
+  opacity: 1;
+  translate: none;
+}
+
+.section-strip.reveal.visible .section-strip-line {
+  transform: scaleX(1);
+}
+
+.section-strip.reveal.visible .circle-arrow-btn {
+  opacity: 1;
+  scale: none;
+}
+
+/* Editorial highlight pill snappy accent inside revealed headlines */
+.reveal .editorial-highlight-pill {
+  opacity: 0;
+  translate: 0 12px;
+  rotate: -2deg;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+    translate 0.68s cubic-bezier(0.16, 1, 0.3, 1) 140ms,
+    rotate 0.68s cubic-bezier(0.34, 1.35, 0.64, 1) 140ms;
+}
+
+.reveal.visible .editorial-highlight-pill {
+  opacity: 1;
+  translate: none;
+  rotate: none;
+}
+
+.focus-card.reveal {
+  transition:
+    opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    translate 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.25s ease 0ms;
+}
+
+.exp-card.reveal {
+  transition:
+    opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    translate 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.22s ease 0ms,
+    box-shadow 0.22s ease 0ms,
+    border-color 0.22s ease 0ms;
+}
+
+.reveal.visible {
+  opacity: 1;
+  translate: none;
+}

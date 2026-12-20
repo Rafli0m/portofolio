@@ -1,35 +1,82 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { PROJECTS, type ProjectCategory, type ProjectItem } from '@/data/portfolio';
+import { useMemo, useState, type KeyboardEvent } from 'react';
+import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory, type ProjectItem } from '@/data/projects';
+import ModalDialog from '@/components/ModalDialog';
+import ProjectLinks from '@/components/ProjectLinks';
+import ProjectPreview from '@/components/ProjectPreview';
 
 type FilterKey = 'all' | ProjectCategory;
+type DetailTabKey = 'ringkasan' | 'teknis' | 'teknologi';
 
-const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
-  { key: 'all', label: 'All Works' },
-  { key: 'ml', label: 'Data & ML' },
-  { key: 'expert', label: 'Expert System' },
-  { key: 'dss', label: 'Decision & BI' },
+const MODAL_TABS: { key: DetailTabKey; label: string }[] = [
+  { key: 'ringkasan', label: 'Ringkasan' },
+  { key: 'teknis', label: 'Sorotan Teknis' },
+  { key: 'teknologi', label: 'Teknologi' },
 ];
 
-const CURATED_FOLDER_LIMIT = 4;
+const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
+  { key: 'all', label: 'Semua Proyek' },
+  ...PROJECT_CATEGORIES,
+];
 
-const FOLDER_ICONS: Record<string, string> = {
-  promethee: 'account_tree',
-  fuzzy: 'psychology',
-  tht: 'medical_services',
-  lifestyle: 'analytics',
-  mindmeter: 'monitoring',
-  clustering: 'bubble_chart',
-};
+const PREVIEW_RADIUS = 2;
+
+/**
+ * Computes signed circular shortest-arc distance around the Rolodex drum
+ * so items rotate seamlessly top <-> center <-> bottom in sequential order.
+ */
+function getRolodexDelta(index: number, activeIndex: number, total: number): number {
+  if (total <= 1) return 0;
+  let delta = index - activeIndex;
+  const half = total / 2;
+  if (delta > half) delta -= total;
+  if (delta < -half) delta += total;
+  // Tie-break exact antipode cleanly below the center stack for top-heavy balance
+  if (total % 2 === 0 && delta === -half) delta = half;
+  return delta;
+}
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [showAll, setShowAll] = useState(false);
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
+  const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
+  const [modalTab, setModalTab] = useState<DetailTabKey>('ringkasan');
+
+  const openModal = (project: ProjectItem) => {
+    setModalTab('ringkasan');
+    setModalProject(project);
+  };
+
+  const handleModalTabKey = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number;
+    switch (event.key) {
+      case 'ArrowLeft':
+        nextIndex = (index + MODAL_TABS.length - 1) % MODAL_TABS.length;
+        break;
+      case 'ArrowRight':
+        nextIndex = (index + 1) % MODAL_TABS.length;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = MODAL_TABS.length - 1;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    const nextTab = MODAL_TABS[nextIndex].key;
+    setModalTab(nextTab);
+    document.getElementById(`project-tab-${nextTab}`)?.focus();
+  };
+
+  const modalStackTags = useMemo(() => {
+    if (!modalProject) return [];
+    return Array.from(new Set([...modalProject.detailTags, ...modalProject.cardTags]));
+  }, [modalProject]);
 
   const countFor = (key: FilterKey) =>
     key === 'all' ? PROJECTS.length : PROJECTS.filter((item) => item.category === key).length;
@@ -37,7 +84,7 @@ export default function ProjectsSection() {
   const trimmedQuery = searchQuery.trim().toLowerCase();
   const isAllFilter = activeFilter === 'all';
 
-  const matchingProjects = useMemo(() => {
+  const visibleProjects = useMemo(() => {
     const byCategory = isAllFilter
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeFilter);
@@ -45,77 +92,56 @@ export default function ProjectsSection() {
     if (!trimmedQuery) return byCategory;
 
     return byCategory.filter((project) =>
-      [project.title, project.type, project.shortDescription, project.focus, ...project.cardTags]
+      [project.title, project.type, project.shortDescription, project.focus, ...project.cardTags, ...project.detailTags]
         .join(' ')
         .toLowerCase()
         .includes(trimmedQuery)
     );
   }, [isAllFilter, activeFilter, trimmedQuery]);
 
-  const shouldSliceCurated = isAllFilter && !trimmedQuery && !showAll;
-  const visibleFolders = shouldSliceCurated
-    ? matchingProjects.slice(0, CURATED_FOLDER_LIMIT)
-    : matchingProjects;
-  const hiddenFolders = shouldSliceCurated ? matchingProjects.slice(CURATED_FOLDER_LIMIT) : [];
-
-  // Reverse stack visually so backmost sits at top and lowest index sits in front
-  const backToFrontFolders = [...visibleFolders].reverse();
-
-  const activeProject: ProjectItem =
-    visibleFolders.find((p) => p.id === selectedId) ??
-    matchingProjects.find((p) => p.id === selectedId) ??
-    visibleFolders[0] ??
-    PROJECTS[0];
+  const activeIndexRaw = visibleProjects.findIndex((p) => p.id === selectedId);
+  const activeIndex = activeIndexRaw >= 0 ? activeIndexRaw : 0;
+  const activeProject: ProjectItem = visibleProjects[activeIndex] ?? PROJECTS[0];
+  const totalVisible = visibleProjects.length;
 
   const handleFilterChange = (key: FilterKey) => {
     setActiveFilter(key);
-    if (key !== 'all') {
-      setShowAll(false);
-    }
     const nextPool = key === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === key);
     if (nextPool[0]) {
       setSelectedId(nextPool[0].id);
     }
   };
 
-  const handleToggleAll = () => {
-    if (showAll) {
-      setShowAll(false);
-      const section = document.getElementById('projects');
-      if (section) {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      }
-      return;
-    }
-    setShowAll(true);
+  const handleStep = (direction: -1 | 1) => {
+    if (totalVisible <= 1) return;
+    const nextIndex = (activeIndex + direction + totalVisible) % totalVisible;
+    setSelectedId(visibleProjects[nextIndex].id);
   };
 
   return (
-    <div className="projects-showcase">
-      <div className="project-filter-bar" role="tablist" aria-label="Filter projects by category">
-        {FILTER_OPTIONS.map((option) => {
-          const isActive = activeFilter === option.key;
-          return (
-            <button
-              key={option.key}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`filter-pill${isActive ? ' is-active' : ''}`}
-              onClick={() => handleFilterChange(option.key)}
-            >
-              <span>{option.label}</span>
-              <span className="filter-pill-count">{String(countFor(option.key)).padStart(2, '0')}</span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="projects-showcase projects-wheel-showcase">
+      {/* TOP FILTER & COMPACT SEARCH ROW */}
+      <div className="project-controls-bar">
+        <div className="project-filter-bar" role="group" aria-label="Filter proyek berdasarkan kategori">
+          {FILTER_OPTIONS.map((option) => {
+            const isActive = activeFilter === option.key;
+            return (
+              <button
+                key={option.key}
+                type="button"
+                aria-pressed={isActive}
+                className={`filter-pill${isActive ? ' is-active' : ''}`}
+                onClick={() => handleFilterChange(option.key)}
+              >
+                <span>{option.label}</span>
+                <span className="filter-pill-count">{String(countFor(option.key)).padStart(2, '0')}</span>
+              </button>
+            );
+          })}
+        </div>
 
-      <div className="projects-folder-layout">
-        {/* LEFT: SEARCH CONSOLE + ACTIVE SELECTED FOLDER DOSSIER */}
-        <div className="projects-dossier-col">
-          <div className="folder-search-console">
+        <div className="project-controls-right">
+          <div className="folder-search-console project-stage-search">
             <span className="folder-search-icon material-symbols-outlined" aria-hidden="true">
               search
             </span>
@@ -123,8 +149,8 @@ export default function ProjectsSection() {
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search projects (e.g. Python, K-Means, Fuzzy)..."
-              aria-label="Search portfolio projects"
+              placeholder="Cari Python, ML, Fuzzy…"
+              aria-label="Cari proyek portofolio"
               className="folder-search-input"
             />
             {searchQuery && (
@@ -132,193 +158,214 @@ export default function ProjectsSection() {
                 type="button"
                 className="folder-search-clear"
                 onClick={() => setSearchQuery('')}
-                aria-label="Clear search query"
+                aria-label="Hapus pencarian"
               >
-                <span className="material-symbols-outlined">close</span>
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
               </button>
             )}
-            <span className="folder-search-count">
-              {String(visibleFolders.length).padStart(2, '0')}/0{PROJECTS.length}
-            </span>
           </div>
+        </div>
+      </div>
 
-          <article className="project-dossier-card" id={`project-${activeProject.id}`}>
-            <div className="project-card-top">
-              <span className="project-number">{activeProject.number}</span>
-              <span className="project-type-badge">{activeProject.type}</span>
-            </div>
-
-            <div className="project-img-wrap">
-              <Image
-                src={activeProject.image}
-                alt={activeProject.alt}
-                className="project-img"
-                width={1024}
-                height={1024}
-                sizes="(max-width: 1024px) 100vw, 440px"
-              />
-              <span className="project-img-corner" aria-hidden="true">
-                {activeProject.status}
+      {visibleProjects.length === 0 ? (
+        <div className="folder-empty-state">
+          <span className="material-symbols-outlined" aria-hidden="true">
+            folder_off
+          </span>
+          <p role="status">Tidak ada proyek yang cocok dengan pencarian &ldquo;{searchQuery}&rdquo;.</p>
+          <button type="button" className="btn-secondary" onClick={() => setSearchQuery('')}>
+            Reset Pencarian
+          </button>
+        </div>
+      ) : (
+        <div className="wheel-showcase-grid">
+          {/* LEFT: EDITORIAL SPECIMEN DOSSIER + ROLODEX DIAL CONTROLLER */}
+          <div className="wheel-dossier-panel">
+            <div className="wheel-numeral-row">
+              <span className="wheel-big-num" aria-hidden="true">
+                {activeProject.number}
               </span>
+              <div className="wheel-numeral-meta">
+                <span className="wheel-kicker-pill">{activeProject.type}</span>
+                <span className="wheel-sub-focus">
+                  {activeProject.role} · {activeProject.status}
+                </span>
+              </div>
             </div>
 
-            <div className="project-tags">
+            <h3 className="wheel-dossier-title">{activeProject.title}</h3>
+            <p className="wheel-dossier-desc">{activeProject.shortDescription}</p>
+
+            <div className="wheel-focus-line">
+              <span className="material-symbols-outlined" aria-hidden="true">
+                terminal
+              </span>
+              <span>{activeProject.focus}</span>
+            </div>
+
+            <div className="project-tags wheel-dossier-tags">
               {activeProject.cardTags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
             </div>
 
-            <h3 className="project-title">{activeProject.title}</h3>
-            <p className="project-desc">{activeProject.shortDescription}</p>
-
-            <div className="project-footer">
-              <Link href={`/projects#${activeProject.id}`} className="btn-project">
-                <span>View Detail</span>
-                <span className="material-symbols-outlined">open_in_new</span>
-              </Link>
-              <a
-                href={activeProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-code"
-              >
-                <span>GitHub</span>
-                <span className="material-symbols-outlined">code</span>
-              </a>
-            </div>
-          </article>
-
-          {isAllFilter && !trimmedQuery && (
-            <div className="projects-folder-toggle-panel">
-              <div className="archive-deck-eyebrow">
-                <span className="archive-deck-dot" />
-                <span>
-                  {showAll
-                    ? `All 0${PROJECTS.length} Project Folders Active`
-                    : `+0${hiddenFolders.length} Archived Folders Ready`}
-                </span>
-              </div>
-              {!showAll && (
-                <div className="certs-vault-chips">
-                  {hiddenFolders.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className="archive-teaser-chip is-clickable"
-                      onClick={() => {
-                        setShowAll(true);
-                        setSelectedId(item.id);
-                      }}
-                    >
-                      <strong>{item.number}</strong>
-                      <span>{item.title}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+            <div className="wheel-dossier-actions">
               <button
                 type="button"
-                className="btn-archive-toggle certs-vault-toggle"
-                aria-expanded={showAll}
-                onClick={handleToggleAll}
+                className="btn-project"
+                onClick={(event) => {
+                  event.currentTarget.focus({ preventScroll: true });
+                  openModal(activeProject);
+                }}
               >
-                <span>
-                  {showAll
-                    ? 'Show Curated Stack (04)'
-                    : `Open All 0${PROJECTS.length} Folders (+0${hiddenFolders.length})`}
-                </span>
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  {showAll ? 'unfold_less' : 'folder_open'}
-                </span>
+                <span>Lihat Detail</span>
+                <span className="material-symbols-outlined" aria-hidden="true">visibility</span>
               </button>
+              <ProjectLinks project={activeProject} />
             </div>
-          )}
-        </div>
 
-        {/* RIGHT: 3D PERSPECTIVE PARALLAX FOLDER STACK + DISPLAY BEZEL */}
-        <div className="projects-folder-stage">
-          {visibleFolders.length === 0 ? (
-            <div className="folder-empty-state">
-              <span className="material-symbols-outlined" aria-hidden="true">
-                folder_off
+            {/* TACTILE ROLODEX DRUM NAVIGATOR */}
+            <div className="wheel-dial-bar" role="group" aria-label="Navigasi proyek pilihan">
+              <div className="wheel-dial-arrows">
+                <button
+                  type="button"
+                  className="stage-nav-btn"
+                  onClick={() => handleStep(-1)}
+                  disabled={totalVisible <= 1}
+                  aria-label="Proyek sebelumnya"
+                >
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    arrow_upward
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="stage-nav-btn"
+                  onClick={() => handleStep(1)}
+                  disabled={totalVisible <= 1}
+                  aria-label="Proyek berikutnya"
+                >
+                  <span className="material-symbols-outlined" aria-hidden="true">
+                    arrow_downward
+                  </span>
+                </button>
+              </div>
+
+              {totalVisible > 6 ? (
+                <select
+                  className="wheel-dial-select"
+                  aria-label="Pilih proyek"
+                  value={activeProject.id}
+                  onChange={(event) => setSelectedId(event.currentTarget.value)}
+                >
+                  {visibleProjects.map((project) => (
+                    <option key={project.id} value={project.id}>
+                      {project.number} · {project.title}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <div className="wheel-dial-dots" role="group" aria-label="Pilih nomor proyek">
+                  {visibleProjects.map((project, index) => {
+                    const isActive = index === activeIndex;
+                    return (
+                      <button
+                        key={project.id}
+                        type="button"
+                        aria-pressed={isActive}
+                        className={`wheel-dial-pill${isActive ? ' is-active' : ''}`}
+                        onClick={() => setSelectedId(project.id)}
+                        aria-label={`Pilih proyek ${project.number}: ${project.title}`}
+                      >
+                        {project.number}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <span className="wheel-dial-counter">
+                {String(activeIndex + 1).padStart(2, '0')} / {String(totalVisible).padStart(2, '0')}
               </span>
-              <p>Tidak ada proyek yang cocok dengan pencarian &ldquo;{searchQuery}&rdquo;.</p>
-              <button type="button" className="btn-secondary" onClick={() => setSearchQuery('')}>
-                Reset Search
-              </button>
             </div>
-          ) : (
+          </div>
+
+          {/* RIGHT: 3D CYLINDRICAL VERTICAL ROLODEX & PERSPECTIVE FILE STACK */}
+          <div className="wheel-drum-column">
             <div
-              className="folder-display-rig parallax-layer"
-              data-parallax-y="0.03"
-              data-parallax-mouse="-0.45"
-              data-parallax-max="24"
+              className="wheel-drum-stage parallax-layer"
+              data-parallax-mouse="-0.4"
+              data-parallax-y="0.022"
+              data-parallax-max="16"
             >
-              <div className="folder-perspective-stack" role="listbox" aria-label="3D Project Folders">
-                {backToFrontFolders.map((project, visualIndex) => {
-                  const total = backToFrontFolders.length;
-                  const depthRatio = total > 1 ? visualIndex / (total - 1) : 1; // 0 = farthest back, 1 = frontmost
-                  const parallaxY = ((depthRatio - 0.5) * 0.065).toFixed(3);
-                  const parallaxX = ((0.5 - depthRatio) * 0.038).toFixed(3);
-                  const mouseDepth = ((0.5 - depthRatio) * 2.0).toFixed(2);
-                  const isActive = project.id === activeProject.id;
-                  const shadeClass = `shade-${(total - 1 - visualIndex) % 6}`;
-                  const iconName = FOLDER_ICONS[project.id] ?? 'folder';
+              <div className="wheel-drum-halo" aria-hidden="true" />
+              <div className="wheel-drum-track" role="group" aria-label="Galeri proyek">
+                {visibleProjects.map((project, index) => {
+                  const delta = getRolodexDelta(index, activeIndex, totalVisible);
+                  const absDelta = Math.abs(delta);
+                  if (absDelta > PREVIEW_RADIUS) return null;
+
+                  const isActive = delta === 0;
+                  const positionState = delta < 0 ? 'is-above' : delta > 0 ? 'is-below' : 'is-front';
+                  const zIndex = 30 - absDelta * 6;
+                  const parallaxSpeedY = (delta * -0.022).toFixed(3);
+                  const parallaxMouse = (delta * 0.45).toFixed(2);
 
                   return (
                     <div
                       key={project.id}
-                      className={`parallax-layer folder-layer-slot${isActive ? ' is-selected' : ''}`}
-                      data-parallax-y={parallaxY}
-                      data-parallax-x={parallaxX}
-                      data-parallax-mouse={mouseDepth}
+                      className={`wheel-card-slot parallax-layer ${positionState}`}
+                      data-parallax-y={parallaxSpeedY}
+                      data-parallax-mouse={parallaxMouse}
                       data-parallax-max="18"
                       style={
                         {
-                          '--folder-step': visualIndex,
-                          '--folder-back-step': total - 1 - visualIndex,
-                          zIndex: visualIndex + 2,
+                          '--wheel-delta': delta,
+                          '--wheel-abs': absDelta,
+                          zIndex,
                         } as React.CSSProperties
                       }
                     >
                       <button
                         type="button"
-                        role="option"
-                        aria-selected={isActive}
-                        className={`folder-tab-btn ${shadeClass}${isActive ? ' is-active' : ''}`}
+                        aria-pressed={isActive}
+                        className={`wheel-card ${positionState} variant-${index % 2 === 0 ? 'dark' : 'light'}`}
+                        tabIndex={-1}
                         onClick={() => setSelectedId(project.id)}
+                        aria-label={
+                          isActive
+                            ? `Proyek aktif ${project.number}: ${project.title}`
+                            : `Pilih proyek ${project.number}: ${project.title}`
+                        }
                       >
-                        {/* Tab Ear */}
-                        <span className="folder-tab-ear">
-                          <span className="folder-tab-num">{project.number}</span>
-                          <span className="folder-tab-status">{project.type}</span>
+                        <span className="wheel-card-tab">
+                          <span className="wheel-tab-num">{project.number}</span>
+                          <span>{project.type}</span>
                         </span>
 
-                        {/* Folder Body */}
-                        <div className="folder-shell-body">
-                          <div className="folder-shell-head">
-                            <span className="folder-shell-icon-box" aria-hidden="true">
-                              <span className="material-symbols-outlined">{iconName}</span>
+                        <div className="wheel-card-shell">
+                          <div className="wheel-card-head">
+                            <span className="wheel-card-icon" aria-hidden="true">
+                              <span className="material-symbols-outlined">{project.icon}</span>
                             </span>
-                            <div className="folder-shell-titles">
-                              <span className="folder-shell-kicker">
-                                {project.cardTags.join(' · ')}
-                              </span>
-                              <span className="folder-shell-name">{project.title}</span>
+                            <div className="wheel-card-head-titles">
+                              <strong>{project.title}</strong>
+                              <span>{project.cardTags.join(' · ')}</span>
                             </div>
-                            <span className="folder-shell-arrow material-symbols-outlined" aria-hidden="true">
-                              {isActive ? 'radio_button_checked' : 'north_east'}
-                            </span>
+                            <span className="wheel-card-badge">{project.status}</span>
                           </div>
 
-                          <div className="folder-shell-prompt">
-                            <span className="folder-prompt-chip">
-                              <span className="material-symbols-outlined" aria-hidden="true">
-                                terminal
-                              </span>
-                              <span>{project.focus}</span>
+                          <div className="wheel-card-screen">
+                            <ProjectPreview project={project} sizes="(max-width: 768px) 92vw, 560px" />
+                          </div>
+
+                          <div className="wheel-card-foot">
+                            <span className="wheel-foot-left">
+                              <b>{project.number}</b> · {project.title}
                             </span>
-                            <span className="folder-prompt-status">{project.status}</span>
+                            <span className="wheel-foot-right" aria-hidden="true">
+                              {isActive ? 'PROYEK AKTIF' : 'PILIH PROYEK ↗'}
+                            </span>
                           </div>
                         </div>
                       </button>
@@ -326,23 +373,155 @@ export default function ProjectsSection() {
                   );
                 })}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
 
-              {/* Minimalist Monochrome Display Monitor Frame & Pedestal */}
-              <div className="folder-bezel-frame" aria-hidden="true">
-                <div className="folder-bezel-screen-glare" />
-                <div className="folder-bezel-bottom-bar">
-                  <span>{activeProject.number} · {activeProject.title}</span>
-                  <span>{activeProject.cardTags[0]} · READY</span>
+      {modalProject && (
+        <ModalDialog labelledBy="project-modal-title" onClose={() => setModalProject(null)}>
+          <div className="project-modal-dialog">
+            <div className="project-modal-header">
+              <div className="project-modal-heading">
+                <span className="project-modal-eyebrow">
+                  {modalProject.number} · {modalProject.type}
+                </span>
+                <h3 id="project-modal-title">{modalProject.title}</h3>
+                <p className="project-modal-subtitle">{modalProject.role}</p>
+              </div>
+              <button
+                type="button"
+                className="project-modal-close"
+                data-dialog-focus
+                aria-label="Tutup detail proyek"
+                onClick={() => setModalProject(null)}
+              >
+                <span className="material-symbols-outlined" aria-hidden="true">close</span>
+              </button>
+            </div>
+
+            <div
+              className="project-modal-tabs"
+              role="tablist"
+              aria-label="Bagian detail proyek"
+            >
+              {MODAL_TABS.map((tab, index) => {
+                const isActive = modalTab === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    id={`project-tab-${tab.key}`}
+                    aria-selected={isActive}
+                    aria-controls={`project-panel-${tab.key}`}
+                    tabIndex={isActive ? 0 : -1}
+                    className={`project-modal-tab${isActive ? ' is-active' : ''}`}
+                    onClick={() => setModalTab(tab.key)}
+                    onKeyDown={(event) => handleModalTabKey(event, index)}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="project-modal-body">
+              <div className="project-modal-grid">
+                <div className="project-modal-copy">
+                  <div
+                    role="tabpanel"
+                    id="project-panel-ringkasan"
+                    aria-labelledby="project-tab-ringkasan"
+                    hidden={modalTab !== 'ringkasan'}
+                    tabIndex={0}
+                  >
+                    <div className="project-modal-section">
+                      <p className="project-modal-lead">{modalProject.summary}</p>
+                      <p className="project-modal-note"><strong>Hasil</strong> · {modalProject.outcome}</p>
+                      <div className="project-modal-meta-row">
+                        <span className="project-modal-status">
+                          <span className="material-symbols-outlined" aria-hidden="true">verified</span>
+                          {modalProject.status}
+                        </span>
+                        <ProjectLinks project={modalProject} className="project-modal-repo-link" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    role="tabpanel"
+                    id="project-panel-teknis"
+                    aria-labelledby="project-tab-teknis"
+                    hidden={modalTab !== 'teknis'}
+                    tabIndex={0}
+                  >
+                    <div className="project-modal-section">
+                      <div className="project-modal-specs">
+                        <div className="project-modal-spec">
+                          <span>Fokus</span>
+                          <strong>{modalProject.focus}</strong>
+                        </div>
+                        <div className="project-modal-spec">
+                          <span>Peran</span>
+                          <strong>{modalProject.role}</strong>
+                        </div>
+                      </div>
+                      <ul className="project-modal-points">
+                        {modalProject.points.map((point) => (
+                          <li key={point}>
+                            <span className="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div
+                    role="tabpanel"
+                    id="project-panel-teknologi"
+                    aria-labelledby="project-tab-teknologi"
+                    hidden={modalTab !== 'teknologi'}
+                    tabIndex={0}
+                  >
+                    <div className="project-modal-section">
+                      <div className="project-modal-stack-group">
+                        <span className="project-modal-label">Stack &amp; Metode</span>
+                        <div className="project-modal-tags">
+                          {modalStackTags.map((tag) => (
+                            <span key={tag} className="project-modal-tag">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="project-modal-note">
+                        <strong>{modalProject.integration.status === 'implemented' ? 'Integrasi tersedia' : 'Rencana integrasi'}</strong>
+                        {' · '}{modalProject.integration.description}
+                      </p>
+                      <div className="project-modal-meta-row">
+                        <span className="project-modal-status">
+                          <span className="material-symbols-outlined" aria-hidden="true">hub</span>
+                          {modalProject.focus}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="project-modal-media">
+                  <ProjectPreview
+                    project={modalProject}
+                    sizes="(max-width: 680px) 90vw, 440px"
+                    className="project-modal-image"
+                  />
                 </div>
               </div>
-              <div className="folder-bezel-stand" aria-hidden="true">
-                <span className="folder-stand-neck" />
-                <span className="folder-stand-foot" />
-              </div>
             </div>
-          )}
-        </div>
-      </div>
+          </div>
+        </ModalDialog>
+      )}
     </div>
   );
 }
