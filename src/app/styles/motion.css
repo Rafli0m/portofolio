@@ -1,32 +1,34 @@
 /* REVEAL ANIMATION (COMPOSITOR-ONLY opacity/translate SO PARALLAX transform NEVER COLLIDES & ZERO RE-RASTERIZATION) */
 .reveal {
   opacity: 0;
-  translate: 0 30px;
+  translate: 0 36px;
   transition:
     opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    translate 0.74s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    translate 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal[data-reveal='headline'] {
-  translate: 0 38px;
+  translate: 0 46px;
   transition:
     opacity 0.76s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
     translate 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal[data-reveal='from-left'] {
-  translate: -26px 20px;
+  translate: -32px 22px;
 }
 
 .reveal[data-reveal='from-right'] {
-  translate: 26px 20px;
+  translate: 32px 22px;
 }
 
 .reveal[data-reveal='pop'] {
   translate: 0 32px;
+  scale: 0.97;
   transition:
     opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    translate 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    translate 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    scale 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 /* Architectural section strip rule-draw entrance */
@@ -95,6 +97,7 @@
   transition:
     opacity 0.64s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
     translate 0.72s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    scale 0.8s cubic-bezier(0.22, 1.2, 0.36, 1) var(--reveal-delay, 0ms),
     transform 0.25s ease 0ms;
 }
 
@@ -110,4 +113,82 @@
 .reveal.visible {
   opacity: 1;
   translate: none;
+  scale: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:focus-within {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition-delay: 0ms;
+    transition-duration: 0ms;
+  }
+
+  /* Small items follow the container entrance in a short staggered sequence. */
+  .reveal:not(.visible) :is(.software-tile, .profile-spec-row, .skill-pill, .info-item),
+  .hello-copy.reveal:not(.visible) > p {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  .reveal.visible :is(.software-tile, .profile-spec-row, .skill-pill, .info-item),
+  .hello-copy.reveal.visible > p {
+    animation: scrollCascade 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--cascade-delay, 0ms) + 90ms);
+  }
+
+  .reveal.visible .info-item:focus-within {
+    animation: none;
+  }
+
+  @keyframes scrollCascade {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  /* The hero recedes gently while the first content band enters the viewport. */
+  .hero-grid {
+    transform: translate3d(0, calc(var(--hero-exit-progress, 0) * -18px), 0)
+      scale(calc(1 - var(--hero-exit-progress, 0) * 0.025));
+    transform-origin: center top;
+  }
+
+  .section-strip-line {
+    position: relative;
+  }
+
+  .section-strip-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--matte-black);
+    transform-origin: left center;
+    transform: scaleX(var(--section-progress, 0));
+    pointer-events: none;
+  }
+
+  .section-rail-item.is-active .section-rail-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid var(--matte-black);
+    opacity: 0;
+    pointer-events: none;
+    animation: sectionRailPulse 0.72s ease-out;
+  }
+
+  @keyframes sectionRailPulse {
+    from { opacity: 0.6; scale: 0.8; }
+    to { opacity: 0; scale: 2; }
+  }
 }

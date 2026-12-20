@@ -181,47 +181,49 @@ export default function ProjectsSection() {
         <div className="wheel-showcase-grid">
           {/* LEFT: EDITORIAL SPECIMEN DOSSIER + ROLODEX DIAL CONTROLLER */}
           <div className="wheel-dossier-panel">
-            <div className="wheel-numeral-row">
-              <span className="wheel-big-num" aria-hidden="true">
-                {activeProject.number}
-              </span>
-              <div className="wheel-numeral-meta">
-                <span className="wheel-kicker-pill">{activeProject.type}</span>
-                <span className="wheel-sub-focus">
-                  {activeProject.role} · {activeProject.status}
+            <div className="wheel-dossier-content">
+              <div className="wheel-numeral-row">
+                <span className="wheel-big-num" aria-hidden="true">
+                  {activeProject.number}
                 </span>
+                <div className="wheel-numeral-meta">
+                  <span className="wheel-kicker-pill">{activeProject.type}</span>
+                  <span className="wheel-sub-focus">
+                    {activeProject.role} · {activeProject.status}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <h3 className="wheel-dossier-title">{activeProject.title}</h3>
-            <p className="wheel-dossier-desc">{activeProject.shortDescription}</p>
+              <h3 className="wheel-dossier-title">{activeProject.title}</h3>
+              <p className="wheel-dossier-desc">{activeProject.shortDescription}</p>
 
-            <div className="wheel-focus-line">
-              <span className="material-symbols-outlined" aria-hidden="true">
-                terminal
-              </span>
-              <span>{activeProject.focus}</span>
-            </div>
+              <div className="wheel-focus-line">
+                <span className="material-symbols-outlined" aria-hidden="true">
+                  terminal
+                </span>
+                <span>{activeProject.focus}</span>
+              </div>
 
-            <div className="project-tags wheel-dossier-tags">
-              {activeProject.cardTags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
+              <div className="project-tags wheel-dossier-tags">
+                {activeProject.cardTags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
 
-            <div className="wheel-dossier-actions">
-              <button
-                type="button"
-                className="btn-project"
-                onClick={(event) => {
-                  event.currentTarget.focus({ preventScroll: true });
-                  openModal(activeProject);
-                }}
-              >
-                <span>Lihat Detail</span>
-                <span className="material-symbols-outlined" aria-hidden="true">visibility</span>
-              </button>
-              <ProjectLinks project={activeProject} />
+              <div className="wheel-dossier-actions">
+                <button
+                  type="button"
+                  className="btn-project"
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    openModal(activeProject);
+                  }}
+                >
+                  <span>Lihat Detail</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">visibility</span>
+                </button>
+                <ProjectLinks project={activeProject} />
+              </div>
             </div>
 
             {/* TACTILE ROLODEX DRUM NAVIGATOR */}

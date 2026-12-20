@@ -10,6 +10,7 @@ const REVEAL_SELECTOR = [
   '.about-portrait-wrap',
   '.work-together-box',
   '.profile-spec-card',
+  '.editorial-subheading',
   '.education-item',
   '.software-grid',
   '.exp-card',
@@ -53,6 +54,12 @@ interface VelocityNode {
   strength: number;
   baseCenterY: number;
   lastTransform: string;
+}
+
+interface SectionRuleNode {
+  el: HTMLElement;
+  centerY: number;
+  lastProgress: string;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -168,6 +175,18 @@ export default function ScrollEffects() {
     const revealElements = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR));
     const pendingRevealSet = new Set<HTMLElement>();
 
+    // Let compact items enter in sequence inside each revealed group.
+    const cascadeGroups = document.querySelectorAll<HTMLElement>(
+      '.software-grid, .skill-list, .profile-spec-list, .hello-copy, .contact-info'
+    );
+    cascadeGroups.forEach((group) => {
+      Array.from(group.children).forEach((child, index) => {
+        if (child instanceof HTMLElement) {
+          child.style.setProperty('--cascade-delay', `${Math.min(index * 65, 325)}ms`);
+        }
+      });
+    });
+
     revealElements.forEach((element) => {
       const rect = element.getBoundingClientRect();
       const aboveOrInFold = rect.top <= window.innerHeight * 0.94;
@@ -205,7 +224,7 @@ export default function ScrollEffects() {
             markRevealed(entry.target as HTMLElement);
           });
         },
-        { threshold: 0.02, rootMargin: '0px 0px -7% 0px' }
+        { threshold: 0.02, rootMargin: '0px 0px -12% 0px' }
       );
 
       pendingRevealSet.forEach((element) => observer?.observe(element));
@@ -215,7 +234,7 @@ export default function ScrollEffects() {
 
     const sweepPassedReveals = () => {
       if (pendingRevealSet.size === 0) return;
-      const thresholdY = window.innerHeight * 0.95;
+      const thresholdY = window.innerHeight * 0.9;
       pendingRevealSet.forEach((element) => {
         if (!element.isConnected) {
           pendingRevealSet.delete(element);
@@ -231,15 +250,21 @@ export default function ScrollEffects() {
     const ambientGrid = document.querySelector<HTMLElement>('.page-ambient-grid');
     const navProgress = document.querySelector<HTMLElement>('.nav-progress-fill');
     const railProgress = document.querySelector<HTMLElement>('.section-rail-progress');
+    const heroGrid = document.querySelector<HTMLElement>('.hero-grid');
 
     let lastGridTransform = '';
     let lastNavTransform = '';
     let lastRailTransform = '';
+    let lastHeroProgress = '';
 
     const resetTargets = () => {
       if (ambientGrid) ambientGrid.style.removeProperty('transform');
       if (navProgress) navProgress.style.removeProperty('transform');
       if (railProgress) railProgress.style.removeProperty('transform');
+      if (heroGrid) heroGrid.style.removeProperty('--hero-exit-progress');
+      document.querySelectorAll<HTMLElement>('.section-strip-line').forEach((line) => {
+        line.style.removeProperty('--section-progress');
+      });
     };
 
     const buildParallaxNodes = (): ParallaxNode[] =>
@@ -265,8 +290,16 @@ export default function ScrollEffects() {
         lastTransform: el.style.transform || '',
       }));
 
+    const buildSectionRules = (): SectionRuleNode[] =>
+      Array.from(document.querySelectorAll<HTMLElement>('.section-strip-line')).map((el) => ({
+        el,
+        centerY: measureLayoutCenterY(el),
+        lastProgress: '',
+      }));
+
     let parallaxNodes = buildParallaxNodes();
     let velocityNodes = buildVelocityNodes();
+    let sectionRules = buildSectionRules();
 
     const clearNodeTransform = (node: { el: HTMLElement; lastTransform: string }) => {
       node.el.style.removeProperty('transform');
@@ -306,6 +339,24 @@ export default function ScrollEffects() {
       const rotScale = vw < 680 ? 0.35 : vw < 1024 ? 0.65 : 1;
       const maxDocScroll = Math.max(lastDocHeight - vh, 1);
       const progress = clamp(currentScrollY / maxDocScroll, 0, 1);
+
+      // Draw each section divider as it approaches the center of the viewport.
+      sectionRules.forEach((rule) => {
+        const ruleProgress = clamp((currentScrollY + vh * 0.92 - rule.centerY) / (vh * 0.58), 0, 1);
+        const nextProgress = ruleProgress.toFixed(4);
+        if (nextProgress !== rule.lastProgress) {
+          rule.lastProgress = nextProgress;
+          rule.el.style.setProperty('--section-progress', nextProgress);
+        }
+      });
+
+      if (heroGrid) {
+        const heroProgress = clamp(currentScrollY / (vh * 0.85), 0, 1).toFixed(4);
+        if (heroProgress !== lastHeroProgress) {
+          lastHeroProgress = heroProgress;
+          heroGrid.style.setProperty('--hero-exit-progress', heroProgress);
+        }
+      }
 
       if (navProgress) {
         const nextNav = `scaleX(${progress.toFixed(4)})`;
@@ -405,7 +456,7 @@ export default function ScrollEffects() {
       lastFrameTime = now;
 
       const scrollDiff = targetScrollY - currentScrollY;
-      const scrollAlpha = 1 - Math.exp(-26 * dt);
+      const scrollAlpha = 1 - Math.exp(-18 * dt);
       currentScrollY += scrollDiff * scrollAlpha;
       if (Math.abs(scrollDiff) < 0.08) currentScrollY = targetScrollY;
 
@@ -456,6 +507,14 @@ export default function ScrollEffects() {
       kickLoop();
     };
 
+    const handleFocus = (event: FocusEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+      pendingRevealSet.forEach((element) => {
+        if (element.contains(target)) markRevealed(element);
+      });
+    };
+
     const handlePointerMove = (event: PointerEvent) => {
       if (!finePointer || event.pointerType !== 'mouse') return;
       const vw = window.innerWidth || 1280;
@@ -475,6 +534,7 @@ export default function ScrollEffects() {
       lastViewportWidth = nextWidth;
       parallaxNodes = buildParallaxNodes();
       velocityNodes = buildVelocityNodes();
+      sectionRules = buildSectionRules();
       targetScrollY = window.scrollY;
       kickLoop();
     };
@@ -505,6 +565,7 @@ export default function ScrollEffects() {
     applyFrame();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
+    document.addEventListener('focusin', handleFocus);
     if (finePointer) {
       window.addEventListener('pointermove', handlePointerMove, { passive: true });
     }
@@ -515,6 +576,7 @@ export default function ScrollEffects() {
       resizeObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('focusin', handleFocus);
       window.removeEventListener('pointermove', handlePointerMove);
       window.cancelAnimationFrame(frameId);
       window.cancelAnimationFrame(layoutFrame);

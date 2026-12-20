@@ -184,7 +184,7 @@ export const FOCUS_CARDS: FocusCard[] = [
     id: 'analysis',
     title: 'Data Analysis',
     subtitle: 'EDA, Statistik & Visualisasi',
-    href: '/projects#umkm-success',
+    href: '/projects#moneytrack',
     iconKey: 'analysis',
   },
   {
@@ -211,31 +211,20 @@ export const FOCUS_CARDS: FocusCard[] = [
 ];
 
 export const HARD_SKILLS: SkillItem[] = [
-  { icon: 'bar_chart', label: 'Data Analysis' },
-  { icon: 'pie_chart', label: 'Data Visualization' },
-  { icon: 'query_stats', label: 'Statistical Analysis' },
-  { icon: 'psychology', label: 'Machine Learning Fundamentals' },
-  { icon: 'bubble_chart', label: 'K-Means Clustering' },
-  { icon: 'account_tree', label: 'Decision Support System (PROMETHEE)' },
-  { icon: 'device_hub', label: 'Fuzzy Logic & Expert System' },
-  { icon: 'data_object', label: 'Python' },
-  { icon: 'database', label: 'SQL' },
-  { icon: 'table_view', label: 'Microsoft Excel' },
-  { icon: 'source', label: 'Git & GitHub' },
-  { icon: 'developer_mode', label: 'Software Development Fundamentals' },
+  { icon: 'bar_chart', label: 'Data Analysis & Visualization' },
+  { icon: 'psychology', label: 'Machine Learning' },
+  { icon: 'device_hub', label: 'Expert Systems' },
+  { icon: 'account_tree', label: 'Decision Support Systems' },
+  { icon: 'data_object', label: 'Python & SQL' },
+  { icon: 'developer_mode', label: 'Web Development' },
 ];
 
 export const SOFT_SKILLS: SkillItem[] = [
   { icon: 'insights', label: 'Analytical Thinking' },
   { icon: 'extension', label: 'Problem Solving' },
-  { icon: 'task_alt', label: 'Personal Productivity' },
+  { icon: 'forum', label: 'Communication' },
+  { icon: 'group', label: 'Teamwork' },
   { icon: 'schedule', label: 'Time Management' },
-  { icon: 'self_improvement', label: 'Stress Management & Adaptability' },
-  { icon: 'trending_up', label: 'Growth Mindset' },
-  { icon: 'forum', label: 'Communication Skills' },
-  { icon: 'group', label: 'Collaboration & Teamwork' },
-  { icon: 'fact_check', label: 'Attention to Detail' },
-  { icon: 'school', label: 'Continuous Learning' },
 ];
 
 export const MARQUEE_ITEMS: string[] = [
@@ -463,6 +452,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     organization: 'Universitas — Final Year Project',
     description:
       'Mengembangkan solusi perangkat lunak komprehensif dengan integrasi analitik data dan metodologi modern.',
+  },
+  {
+    date: '2025 — 2026',
+    title: 'Asisten Dosen',
+    organization: 'Universitas Teknologi Yogyakarta',
+    description:
+      'Mendampingi praktikum, menyusun modul dan soal evaluasi, serta membimbing mahasiswa pada mata kuliah Algoritma dan Pemrograman, Pemrograman Berorientasi Objek, Pemrograman Web, Pengantar Teknologi Informasi, Pengantar Analisis Data, dan Machine Learning (CML).',
   },
 ];
 

@@ -131,8 +131,16 @@
 /* LEFT EDITORIAL DOSSIER SPINE */
 .wheel-dossier-panel {
   min-width: 0;
+  min-height: 520px;
   border-left: 3.5px solid var(--matte-black);
   padding: 8px 0 8px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.wheel-dossier-content {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -226,6 +234,7 @@
 
 /* ROLODEX DIAL CONTROLLER */
 .wheel-dial-bar {
+  flex-shrink: 0;
   margin-top: 8px;
   padding-top: 16px;
   border-top: 1.5px solid var(--line);

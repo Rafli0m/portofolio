@@ -55,6 +55,7 @@ test('the expanded catalogue presents Aldera Tech and handles the private projec
   const gallery = page.locator('#projects');
   const chooser = gallery.getByRole('combobox', { name: 'Pilih proyek' });
   await expect(chooser.locator('option')).toHaveCount(PROJECTS.length);
+  await expect(chooser.locator('option[value="umkm-success"], option[value="smartmbg"], option[value="bus-booking"], option[value="clustering"]')).toHaveCount(0);
   await expect(gallery.locator('.wheel-card')).toHaveCount(5);
   await expect(gallery.getByRole('heading', { name: 'Aldera Tech' })).toBeVisible();
   const cover = gallery.locator('.wheel-card.is-front img');
@@ -74,9 +75,44 @@ test('the expanded catalogue presents Aldera Tech and handles the private projec
   await page.goto('/projects#guardian-lab');
   await expect(page.locator('article.project-detail-card')).toHaveCount(PROJECTS.length);
   await expect(page.locator('#guardian-lab').getByText('Repositori privat', { exact: true })).toBeVisible();
-  await expect(page.locator('#clustering img')).toHaveAttribute('alt', /distribusi lima klaster/);
+  await expect(page.locator('#umkm-success, #smartmbg, #bus-booking, #clustering')).toHaveCount(0);
   await expect(page.locator('#aldera-tech img')).toHaveAttribute('alt', 'Beranda situs publik Aldera Tech');
-  await expect(page.locator('#bus-booking img')).toHaveAttribute('alt', /build web Flutter/);
+  await expect(page.locator('#mindmeter img')).toHaveAttribute('alt', /grafik probabilitas tiga kelas stres/);
+});
+
+test('project navigation stays in place as dossier content changes', async ({ page }) => {
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#projects');
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+
+    const navigation = page.getByRole('group', { name: 'Navigasi proyek pilihan' });
+    const chooser = navigation.getByRole('combobox', { name: 'Pilih proyek' });
+    const next = navigation.getByRole('button', { name: 'Proyek berikutnya' });
+    const getPositions = () => navigation.evaluate((element) =>
+      Array.from(element.querySelectorAll('.stage-nav-btn, .wheel-dial-select'), (control) => {
+        const rect = control.getBoundingClientRect();
+        return { x: rect.left, y: rect.top + window.scrollY };
+      })
+    );
+
+    const positions = await getPositions();
+    for (const project of PROJECTS) {
+      await chooser.selectOption(project.id);
+      await expect(page.locator('.wheel-dossier-title')).toHaveText(project.title);
+      expect(await getPositions()).toEqual(positions);
+    }
+
+    await next.scrollIntoViewIfNeeded();
+    const bounds = await next.boundingBox();
+    if (!bounds) throw new Error('Project navigation is unavailable.');
+    const point = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+    for (const project of PROJECTS) {
+      await page.mouse.click(point.x, point.y);
+      await expect(chooser).toHaveValue(project.id);
+    }
+  }
 });
 
 test('certificate dialog keeps focus inside and restores the trigger', async ({ page }) => {
@@ -154,6 +190,36 @@ test('a direct link to a section opens at the section without an intro', async (
   await expect(page.locator('#contact')).toBeInViewport();
   await page.getByLabel('Nama', { exact: true }).fill('Uji tautan langsung');
   await expect(page.getByRole('dialog', { name: 'RAFLI MAULANA' })).toHaveCount(0);
+});
+
+test('section dividers follow scrolling and motion respects visitor preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await expect(page.locator('.intro-modal')).toHaveCount(0);
+  await page.evaluate(() => document.fonts.ready);
+
+  const line = page.locator('#about .section-strip-line');
+  const lineY = await line.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+  const getProgress = () => line.evaluate((element) => Number(element.style.getPropertyValue('--section-progress')));
+  const scrollToLineOffset = (offset: number) => page.evaluate(({ y, offset }) => {
+    window.scrollTo({ top: Math.max(0, y - window.innerHeight * offset), behavior: 'instant' });
+  }, { y: lineY, offset });
+
+  await scrollToLineOffset(0.8);
+  await expect.poll(getProgress).toBeGreaterThan(0.1);
+  const initialProgress = await getProgress();
+  await scrollToLineOffset(0.4);
+  await expect.poll(getProgress).toBeGreaterThan(initialProgress + 0.3);
+
+  const software = page.locator('.software-grid');
+  await software.scrollIntoViewIfNeeded();
+  await expect(software).toHaveClass(/visible/);
+  await expect(software.locator('.software-tile').last()).toHaveCSS('opacity', '1');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#skills');
+  await expect(page.locator('.skill-pill').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.skill-pill').first()).toHaveCSS('opacity', '1');
 });
 
 test('mobile navigation opens, dismisses, and follows a section link', async ({ page }) => {
